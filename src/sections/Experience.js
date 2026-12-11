@@ -13,7 +13,7 @@ export default function Experience(props) {
             company: "Reltio",
             logo: ReltioLogo,
             designation: "UI Developer (SDE2)",
-            duration: "Nov 2022 - Dec 2023",
+            duration: "Jan 2024 - Present",
             summary: ["Working with the UI Core team as a frontend developer. Tech-stack: ReactJs, Typescript, Redux, MaterialUI.",
                 "Migrated Quick Filters panel to reusable library and integrated with FERN initiative.",
                 "Single handedly built the architecture to migrate the whole project from MUI Styles to CSS modules.",
