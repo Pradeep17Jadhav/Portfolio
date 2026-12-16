@@ -1,70 +1,51 @@
-# Getting Started with Create React App
+# Pradeep Jadhav — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive personal + professional portfolio built with React (Create React App), Framer Motion and hand-rolled CSS design tokens. Zero UI libraries, no CDN CSS frameworks.
 
-## Available Scripts
+## Highlights
 
-In the project directory, you can run:
+- **Dual theme** — warm-paper light and obsidian dark, persisted in `localStorage` (`pj-theme`) with a pre-paint script in `public/index.html` to avoid flashes, and `prefers-color-scheme` fallback.
+- **New information architecture** — Hero → Marquee → About → Experience timeline → Skills → Projects → Certificates → Life (off-the-clock) → Contact → Footer, with scroll progress bar, scrollspy nav and a full-screen mobile menu.
+- **Content lives in data modules** — edit copy, links, projects, skills and certificates under `src/data/` without touching components.
+- **Motion with care** — scroll reveals, rotating hero role, animated certificate filtering; all gated by `prefers-reduced-motion`.
+- **Accessible** — skip link, semantic landmarks, ARIA labels, visible focus styles, keyboard-friendly accordion/filters/menu.
 
-### `npm start`
+## Project structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+public/               index.html (meta, OG, fonts, theme script, GA), assets, resume
+src/
+  components/         Navbar, Hero, Marquee, Footer, Reveal, SectionHeading, Icons
+  sections/           About, Experience, Recommendations, Skills, Projects, Certificates, Life, Contact
+  data/               profile, about, experience, recommendations, skills, projects, certificates, personal
+  hooks/              useTheme, useScrollSpy
+  styles/             tokens.css, base.css (palette, type, spacing, utilities)
+  pages/Homepage.js   composition order
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Editing content
 
-### `npm test`
+| What | File |
+| --- | --- |
+| Name, email, resumes, socials, stats, marquee | `src/data/profile.js` |
+| About paragraphs, facts, capability cards | `src/data/about.js` |
+| Jobs and bullet points | `src/data/experience.js` |
+| Colleague recommendations | `src/data/recommendations.js` |
+| Skill groups, logos and chips | `src/data/skills.js` |
+| Projects (incl. featured card + image) | `src/data/projects.js` |
+| Certificates (auto-grouped by issuer filter) | `src/data/certificates.js` |
+| Life / off-the-clock copy, photos, social links | `src/data/personal.js` |
+| Theme colours, fonts, radii, shadows | `src/styles/tokens.css` |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Scripts
 
-### `npm run build`
+```bash
+npm start                 # dev server at http://localhost:3000
+npm test                  # run tests (CI=true for single pass)
+npm run build             # production build into build/
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Notes
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Node 18+ recommended (built and tested on Node 22).
+- Resume PDF lives at `src/resources/resume/Resume_Pradeep.pdf`; images under `src/resources/images/` and `public/assets/`.

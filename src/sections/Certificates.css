@@ -1,22 +1,134 @@
-.certificate-img {
-    max-width: 160px;
-    margin: 12px;
-    transition: 0.2s;
+.cert-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
 }
 
-.certificate-img:hover {
-    transform: scale(1.12);
-    box-shadow: 0px 0px 8px #dc965a;
+.cert-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
-@media (max-width: 1024px) {
-    .certificate-img {
-        width: 140px;
-    }
+.cert-filter:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
 }
 
-@media (max-width: 576px) {
-    .certificate-img {
-        width: 50px;
-    }
+.cert-filter.is-active {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.cert-filter__count {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  opacity: 0.65;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px;
+  transition: border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.cert-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.cert-card__thumb {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.cert-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.cert-card:hover .cert-card__thumb img {
+  transform: scale(1.045);
+}
+
+.cert-card__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 54px 18px 18px;
+}
+
+.cert-card__issuer {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.cert-card__name {
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.cert-card__arrow {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.cert-card:hover .cert-card__arrow {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (max-width: 940px) {
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cert-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Design tokens — light (warm paper) & dark (obsidian) themes
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section-y: clamp(76px, 8vw, 122px);
+  --radius-xl: 32px;
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  /* Light palette — warm paper, ink and signal orange */
+  --bg: #f3f0e9;
+  --bg-soft: #eae6dc;
+  --bg-elevated: #faf8f3;
+  --surface-2: #e7e2d7;
+  --card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.36));
+  --card-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.6));
+  --glass: rgba(243, 240, 233, 0.76);
+  --glass-strong: rgba(243, 240, 233, 0.93);
+  --text: #131210;
+  --text-muted: #5d584f;
+  --text-faint: #8b8579;
+  --border: rgba(19, 18, 16, 0.11);
+  --border-strong: rgba(19, 18, 16, 0.22);
+  --grid-line: rgba(19, 18, 16, 0.045);
+  --logo-tile: #ffffff;
+
+  /* Accent */
+  --accent: #ff4d1c;
+  --accent-text: #c23a0e;
+  --accent-soft: rgba(255, 77, 28, 0.1);
+  --accent-border: rgba(255, 77, 28, 0.34);
+  --on-accent: #1a0b05;
+
+  /* Inverse surfaces (contact, "now" card) — dark in both themes */
+  --inverse-bg: #141311;
+  --inverse-bg-2: #1d1b18;
+  --inverse-text: #f4f1e9;
+  --inverse-muted: #aba59a;
+  --inverse-border: rgba(244, 241, 233, 0.13);
+
+  --success: #1fa855;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(19, 18, 16, 0.05), 0 10px 28px -14px rgba(19, 18, 16, 0.14);
+  --shadow-md: 0 2px 4px rgba(19, 18, 16, 0.05), 0 28px 56px -28px rgba(19, 18, 16, 0.26);
+  --shadow-accent: 0 18px 44px -18px rgba(255, 77, 28, 0.5);
+  --noise-opacity: 0.035;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #09090a;
+  --bg-soft: #0e0e10;
+  --bg-elevated: #121214;
+  --surface-2: #1a1a1e;
+  --card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.062), rgba(255, 255, 255, 0.022));
+  --card-bg-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  --glass: rgba(9, 9, 10, 0.7);
+  --glass-strong: rgba(9, 9, 10, 0.9);
+  --text: #f2efe8;
+  --text-muted: #a7a298;
+  --text-faint: #716c64;
+  --border: rgba(242, 239, 232, 0.11);
+  --border-strong: rgba(242, 239, 232, 0.24);
+  --grid-line: rgba(242, 239, 232, 0.045);
+  --logo-tile: #f7f4ec;
+
+  --accent: #ff5a26;
+  --accent-text: #ff8259;
+  --accent-soft: rgba(255, 90, 38, 0.14);
+  --accent-border: rgba(255, 90, 38, 0.38);
+  --on-accent: #1a0b05;
+
+  --inverse-bg: #131316;
+  --inverse-bg-2: #1b1b20;
+  --inverse-text: #f4f1e9;
+  --inverse-muted: #aaa59b;
+  --inverse-border: rgba(244, 241, 233, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 34px -16px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.45), 0 34px 64px -28px rgba(0, 0, 0, 0.85);
+  --shadow-accent: 0 18px 44px -18px rgba(255, 90, 38, 0.45);
+  --noise-opacity: 0.05;
+}
+
+/* Smooth theme cross-fade applied briefly by the theme toggle */
+:root.theme-transition,
+:root.theme-transition *,
+:root.theme-transition *::before,
+:root.theme-transition *::after {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease,
+    fill 0.35s ease, box-shadow 0.35s ease !important;
+}

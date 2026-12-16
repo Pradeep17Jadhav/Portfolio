@@ -1,25 +1,37 @@
-import Intro from "./../sections/Intro";
-import AboutMe from "./../sections/AboutMe";
-import Experience from "./../sections/Experience";
-import Projects from "./../sections/Projects.js";
-import Skills from "./../sections/Skills.js";
-import Certificates from "./../sections/Certificates.js";
-import Footer from "./../components/Footer";
-
-import "./Homepage.css";
-
-import { Fragment } from "react";
+import Navbar from '../components/Navbar';
+import Hero from '../components/Hero';
+import Marquee from '../components/Marquee';
+import Footer from '../components/Footer';
+import About from '../sections/About';
+import Experience from '../sections/Experience';
+import Recommendations from '../sections/Recommendations';
+import Skills from '../sections/Skills';
+import Projects from '../sections/Projects';
+import Certificates from '../sections/Certificates';
+import Life from '../sections/Life';
+import Contact from '../sections/Contact';
+import { marqueeItems } from '../data/profile';
 
 export default function Homepage() {
   return (
-    <Fragment>
-      <Intro name={"Pradeep Jadhav"} id="intro" />
-      <AboutMe id="aboutme" />
-      <Skills id="skills" />
-      <Experience id="experience" />
-      <Projects id="projects" />
-      <Certificates id="certificates" />
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <Marquee items={marqueeItems} />
+        <About />
+        <Experience />
+        <Recommendations />
+        <Skills />
+        <Projects />
+        <Certificates />
+        <Life />
+        <Contact />
+      </main>
       <Footer />
-    </Fragment>
+    </>
   );
 }

@@ -1,102 +1,69 @@
-import React from "react";
-import Section from "../components/Section";
-import { motion } from "framer-motion";
+import Reveal from '../components/Reveal';
+import SectionHeading from '../components/SectionHeading';
+import { skillGroups } from '../data/skills';
+import { iconMap } from '../components/Icons';
+import './Skills.css';
 
-import "./Skills.css";
+export default function Skills() {
+  return (
+    <section id="skills" className="section skills" aria-label="Skills">
+      <div className="container">
+        <SectionHeading
+          index="04"
+          eyebrow="Skills"
+          title={
+            <>
+              Tools I <em>think</em> in.
+            </>
+          }
+          sub="A full-stack toolkit sharpened across product teams — from low-level languages to design systems, testing and developer experience."
+        />
 
-export default function Skills(props) {
-    const arrSkills = [
-        { skillName: "C", logoSrc: require("./../resources/images/skills/C.webp") },
-        {
-            skillName: "C++",
-            logoSrc: require("./../resources/images/skills/CPP.webp"),
-        },
-        {
-            skillName: "C#",
-            logoSrc: require("./../resources/images/skills/CS.webp"),
-        },
-        {
-            skillName: "Python",
-            logoSrc: require("./../resources/images/skills/Python.webp"),
-        },
-        {
-            skillName: "Java",
-            logoSrc: require("./../resources/images/skills/Java.webp"),
-        },
-        {
-            skillName: "HTML",
-            logoSrc: require("./../resources/images/skills/HTML.webp"),
-        },
-        {
-            skillName: "CSS",
-            logoSrc: require("./../resources/images/skills/CSS.webp"),
-        },
-        {
-            skillName: "Javascript",
-            logoSrc: require("./../resources/images/skills/Javascript.webp"),
-        },
-        {
-            skillName: "ReactJs",
-            logoSrc: require("./../resources/images/skills/ReactJs.webp"),
-        },
-        {
-            skillName: "NodeJs",
-            logoSrc: require("./../resources/images/skills/NodeJs.webp"),
-        },
-        {
-            skillName: "PHP",
-            logoSrc: require("./../resources/images/skills/PHP.webp"),
-        },
-        {
-            skillName: "SQL",
-            logoSrc: require("./../resources/images/skills/SQL.webp"),
-        },
-        {
-            skillName: "MongoDB",
-            logoSrc: require("./../resources/images/skills/MongoDB.webp"),
-        },
-        {
-            skillName: "Git",
-            logoSrc: require("./../resources/images/skills/Git.webp"),
-        },
-        {
-            skillName: "Bootstrap",
-            logoSrc: require("./../resources/images/skills/Bootstrap.webp"),
-        },
-        {
-            skillName: "jQuery",
-            logoSrc: require("./../resources/images/skills/jQuery.webp"),
-        },
-    ];
+        <div className="skills__grid">
+          {skillGroups.map((group, groupIndex) => {
+            const Icon = iconMap[group.icon];
+            const total = group.skills.length + group.extras.length;
 
-    return (
-        <Section
-            className="skills"
-            id={props.id ? props.id : ""}
-            title={"Skills"}
-            extralarge
-            lightBackground
-        >
-            <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-            >
-                <div className="section-box">
-                    <div className="skill-set">
-                        {arrSkills.map((skill, index) => {
-                            return (
-                                <div className="skill-item" key={index}>
-                                    <div className="skill-logo">
-                                        <img src={skill.logoSrc} alt={skill.skillName} />
-                                    </div>
-                                    <div className="skill-name">{skill.skillName}</div>
-                                </div>
-                            );
-                        })}
-                    </div>
+            return (
+              <Reveal
+                key={group.id}
+                className="skill-group card"
+                delay={groupIndex * 0.06}
+                y={28}
+              >
+                <div className="skill-group__head">
+                  <span className="skill-group__icon">
+                    <Icon size={19} />
+                  </span>
+                  <div className="skill-group__heading">
+                    <h3 className="skill-group__title">{group.title}</h3>
+                    <p className="skill-group__sub">{group.subtitle}</p>
+                  </div>
+                  <span className="skill-group__count" aria-label={`${total} skills`}>
+                    {String(total).padStart(2, '0')}
+                  </span>
                 </div>
-            </motion.div>
-        </Section>
-    );
+
+                <div className="skill-group__items">
+                  {group.skills.map((skill) => (
+                    <span className="skill-item" key={skill.name}>
+                      <span className="skill-item__logo">
+                        <img src={skill.logo} alt="" width="26" height="26" loading="lazy" />
+                      </span>
+                      {skill.name}
+                    </span>
+                  ))}
+                  {group.extras.map((extra) => (
+                    <span className="skill-extra" key={extra}>
+                      {extra}
+                    </span>
+                  ))}
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }

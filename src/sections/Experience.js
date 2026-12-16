@@ -1,108 +1,177 @@
-import React from 'react';
-import Section from '../components/Section';
-import ZeusLogo from './../resources/experience/zeuslearning_logo.png';
-import InformaticaLogo from './../resources/experience/infa_logo.png';
-import ReltioLogo from './../resources/experience/reltio_logo.png';
-import { motion } from "framer-motion";
-
+import { useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import SectionHeading from '../components/SectionHeading';
+import { experience } from '../data/experience';
+import { ChevronDownIcon } from '../components/Icons';
 import './Experience.css';
 
-export default function Experience(props) {
-    const experiances = [
-        {
-            company: "Reltio",
-            logo: ReltioLogo,
-            designation: "UI Developer (SDE2)",
-            duration: "Jan 2024 - Present",
-            summary: ["Working with the UI Core team as a frontend developer. Tech-stack: ReactJs, Typescript, Redux, MaterialUI.",
-                "Migrated Quick Filters panel to reusable library and integrated with FERN initiative.",
-                "Single handedly built the architecture to migrate the whole project from MUI Styles to CSS modules.",
-                "Played an active role in developing the Segmentation feature from scratch. Built core modules in a micro-frontend architecture and helped deliver ahead of schedule.",
-                "Enabled working on sensitive data by implementing data masking for PII attributes in the entire MDM UI. Worked extensively on Micro Frontend, Redux Saga, Context, Reducer and Custom hooks.",
-                "Improved History Slices feature by implementing a highly optimized approach for data unmasking.",
-                "Served as a Scrum Master for the 1.2 years, leading Agile processes and managing team dynamics.",
-                "Contributed to the Bulk Match by adding new features, optimizing performance and enhancing usability.",
-                "Delivered multiple features in RIA - AI Chatbot - Threads, conversation history, search result table mode.",
-                "Made relationships trustworthy by implementing Autovoting possibility in entity relationships.",
-                "Stabilized the codebase by writing tests in RTL and Jest, and migrated old tests from Enzyme"]
-        },
-        {
-            company: "Informatica",
-            logo: InformaticaLogo,
-            designation: "Software Engineer (SDE2)",
-            duration: "Nov 2022 - Dec 2023",
-            summary: [
-                "Worked on MDM Cloud Product 360 product.Tech - stack: ReactJs, Typescript, Java Springboot.",
-                "Contributed in design, UI/UX and development of Category Filtering using React and Typescript, while also strengthening product stability by writing Jest, RTL unit tests and documenting the architecture.",
-                "Enhanced user accessibility by working on the Sequential Edit feature in ReactJs, which enables users to work on multiple records simultaneously. Wrote 40+ E2E tests to cover the feature.",
-                "Contributed to write a highly optimized logic in Java for Dynamic Fields Inheritance, capable of calculating inheritance for up to 5 million records simultaneously.",
-                "Enabled preview of inheritance through the development of a DFD Preview API in Java, Spring boot, providing users the ability to visualize inheritance on UI, without actually performing the inheritance.",
-            ]
-        }, {
-            company: "Zeus Learning",
-            logo: ZeusLogo,
-            designation: "Software Engineer",
-            duration: "Aug 2020 - Present",
-            summary: [
-                "Working on an e-learning based digital whiteboard web application “Annotate” as a full stack developer. Tech-stack used: Javascript ES6+, C#, ReactJs, NodeJS, PHP and MySQL.",
-                "Planned, designed and developed a PDF viewer application from scratch using Google’s PDFium in VanillaJS. Integrated it with the web application, Chrome extension and Google Classroom.",
-                "Developed an Assignment interface using ReactJs to allow interaction with Google Classroom Assignments. Used Google Classroom API and Google Drive API to fetch and store data.",
-                "Made teacher-student interaction easier by designing and implementing Comments feature on Chrome extension, for PDF viewer and websites, with serialization and deserialization support.",
-                "Introduced media comment feature by adding voice, video and screen recording support in the comments.",
-                "Revamped user experience by building temporary save architecture for unsaved web annotations.",
-                "Enhanced saving experience by introducing a scalable auto-save annotation feature in Chrome Extension.",
-                "Designed and developed Web Whiteboard feature to provide easier access to the annotations.",
-                "Supported plotting graph from tables using C#, in the Graphing Calculator mathematical tool.",
-                "Took ownership of scaling and refactoring legacy code and turned it into smaller reusable object-oriented code. Assessed and Improved efficiency of various systems by more than 50%.",
-            ]
-        }
-    ]
-    return (
-        <Section
-            className="experience"
-            id={props.id ? props.id : ""}
-            title="Experience"
-            extralarge
-            noreveal
-        >
-            {
-                experiances.map((exp, index) => {
-                    return (
-                        <motion.div
-                            initial={{ scale: 0.8, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            transition={{ duration: 0.4, ease: "easeOut" }}
-                            key={index}
-                        >
-                            <div className="section-box">
-                                <div className="company">
-                                    <img src={exp.logo} width="18px" alt={exp.company} />
-                                    <span className="company-name">{exp.company}</span>
+const EASE = [0.22, 1, 0.36, 1];
+
+export default function Experience() {
+  const [openId, setOpenId] = useState(experience[0]?.id ?? null);
+  const reduceMotion = useReducedMotion();
+
+  const toggle = (id) => {
+    setOpenId((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <section id="experience" className="section section--tint experience" aria-label="Experience">
+      <div className="container">
+        <SectionHeading
+          index="02"
+          eyebrow="Experience"
+          title={
+            <>
+              Where I&rsquo;ve <em>built</em> things.
+            </>
+          }
+          sub="Product companies, hard problems and a lot of shipped code — 6 years 5 months of turning ambiguous ideas into reliable software."
+          aside={
+            <div className="exp-aside">
+              <span className="exp-aside__years">
+                2020 <span aria-hidden="true">→</span> Now
+              </span>
+              <span className="exp-aside__label">3 product companies</span>
+            </div>
+          }
+        />
+
+        <div className="exp-list">
+          {experience.map((job) => {
+            const isOpen = openId === job.id;
+            const panelId = `exp-panel-${job.id}`;
+
+            return (
+              <article
+                key={job.id}
+                className={`exp-item card${isOpen ? ' is-open' : ''}`}
+              >
+                <button
+                  type="button"
+                  className="exp-item__head"
+                  onClick={() => toggle(job.id)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                >
+                  <span className="exp-item__logo">
+                    <img
+                      src={job.logo}
+                      alt={`${job.company} logo`}
+                      width="38"
+                      height="38"
+                      loading="lazy"
+                    />
+                  </span>
+
+                  <span className="exp-item__meta">
+                    <span className="exp-item__company-row">
+                      <span className="exp-item__company">{job.company}</span>
+                      {job.current ? (
+                        <span className="chip chip--accent exp-item__current">Current</span>
+                      ) : null}
+                    </span>
+                    <span className="exp-item__role">{job.designation}</span>
+                    <span className="exp-item__duration">
+                      {job.duration}
+                      {job.roles ? ` · ${job.roles.length} roles` : ''}
+                    </span>
+                  </span>
+
+                  <span
+                    className={`exp-item__toggle${isOpen ? ' is-open' : ''}`}
+                    aria-hidden="true"
+                  >
+                    <ChevronDownIcon size={18} />
+                  </span>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen ? (
+                    <motion.div
+                      id={panelId}
+                      className="exp-item__panel"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{
+                        duration: reduceMotion ? 0.01 : 0.42,
+                        ease: EASE,
+                      }}
+                    >
+                      <div className="exp-item__panel-inner">
+                        {job.roles ? (
+                          <div className="exp-roles">
+                            {job.roles.map((role) => (
+                              <section
+                                className="exp-role"
+                                key={role.id}
+                                aria-label={`${role.designation}, ${role.duration}`}
+                              >
+                                <div className="exp-role__head">
+                                  <div className="exp-role__heading">
+                                    <h3 className="exp-role__title">{role.designation}</h3>
+                                    <span className="exp-role__duration">{role.duration}</span>
+                                  </div>
+                                  {role.badge ? (
+                                    <span
+                                      className={`chip exp-role__badge${
+                                        role.badgeStyle === 'accent' ? ' chip--accent' : ''
+                                      }`}
+                                    >
+                                      {role.badge}
+                                    </span>
+                                  ) : null}
                                 </div>
-                                <div className="role">
-                                    <div className="designation">
-                                        {exp.designation}
-                                    </div>
-                                    <div className="duration">
-                                        {exp.duration}
-                                    </div>
+
+                                <div className="exp-item__tags">
+                                  {role.tech.map((tech) => (
+                                    <span className="chip" key={tech}>
+                                      {tech}
+                                    </span>
+                                  ))}
                                 </div>
-                                <ul className="bullets">
-                                    {
-                                        exp.summary.map((item, index) => {
-                                            return (
-                                                <li key={index}>
-                                                    {item}
-                                                </li>
-                                            )
-                                        })
-                                    }
+
+                                <ul className="exp-item__list">
+                                  {role.highlights.map((highlight, index) => (
+                                    <li key={index}>
+                                      <span className="exp-item__bullet" aria-hidden="true" />
+                                      <span>{highlight}</span>
+                                    </li>
+                                  ))}
                                 </ul>
+                              </section>
+                            ))}
+                          </div>
+                        ) : (
+                          <>
+                            <div className="exp-item__tags">
+                              {job.tech.map((tech) => (
+                                <span className="chip" key={tech}>
+                                  {tech}
+                                </span>
+                              ))}
                             </div>
-                        </motion.div>
-                    )
-                })
-            }
-        </Section>
-    )
+
+                            <ul className="exp-item__list">
+                              {job.highlights.map((highlight, index) => (
+                                <li key={index}>
+                                  <span className="exp-item__bullet" aria-hidden="true" />
+                                  <span>{highlight}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                      </div>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
 }

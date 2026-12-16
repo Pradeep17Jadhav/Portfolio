@@ -1,55 +1,102 @@
-import React from 'react';
-import Section from '../components/Section';
-import { motion } from "framer-motion";
-
+import { useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import SectionHeading from '../components/SectionHeading';
+import Reveal from '../components/Reveal';
+import { certificates, certificateIssuers } from '../data/certificates';
+import { ArrowUpRightIcon } from '../components/Icons';
 import './Certificates.css';
 
-export default function Certificates(props) {
-    const arrCertificateData = [
-        { "name": "Programming with Python", "href": "https://trainings.internshala.com/verify_certificate" },
-        { "name": "Python for Data Science", "href": "https://courses.cognitiveclass.ai/certificates/fd349dd20d31467c9ba0705af8716cb3" },
-        { "name": "The Web Developer Bootcamp", "href": "https://www.udemy.com/certificate/UC-CBZYQHZQ/" },
-        { "name": "Machine Learning with Python", "href": "https://courses.cognitiveclass.ai/certificates/56ee20f03f334855989651e145d268b5" },
-        { "name": "Machine Learning A-Z: Hands-On Python & R In Data Science", "href": "https://www.udemy.com/certificate/UC-JY3QZ8YD/" },
-        { "name": "Machine Learning by Andrew N.G.", "href": "https://www.coursera.org/account/accomplishments/verify/832NRQ87FRCG" },
-        { "name": "Introduction to TensorFlow for AI, ML, and DL", "href": "https://www.coursera.org/account/accomplishments/verify/A8C7ESBQG383" },
-        { "name": "Convolutional Neural Networks in TensorFlow", "href": "https://www.coursera.org/account/accomplishments/verify/RH32NDER9VR8" },
-        { "name": "Natural Language Processing in TensorFlow", "href": "https://www.coursera.org/account/accomplishments/verify/NZRC6889XB6C" },
-        { "name": "Hackerrank Python Assessment", "href": "https://www.hackerrank.com/certificates/8691963192e8" },
-        { "name": "Hackerrank Problem Solving Assessment", "href": "https://www.hackerrank.com/certificates/3017e3d571e1" },
-        { "name": "Hackerrank JavaScript Assessment", "href": "https://www.hackerrank.com/certificates/d2c4eeadcacc" },
-    ]
+const EASE = [0.22, 1, 0.36, 1];
 
-    return (
-        <Section
-            className="certificates"
-            id={props.id ? props.id : ""}
-            title={"Certificates"}
-            extralarge
+export default function Certificates() {
+  const [filter, setFilter] = useState('All');
+  const reduceMotion = useReducedMotion();
+
+  const filtered = useMemo(
+    () =>
+      filter === 'All'
+        ? certificates
+        : certificates.filter((cert) => cert.issuer === filter),
+    [filter]
+  );
+
+  return (
+    <section
+      id="certifications"
+      className="section section--tint certificates"
+      aria-label="Certifications"
+    >
+      <div className="container">
+        <SectionHeading
+          index="06"
+          eyebrow="Certifications"
+          title={
+            <>
+              Always <em>learning</em>.
+            </>
+          }
+          sub="Twelve verified certificates across web development, Python, machine learning and problem solving — because curiosity doesn't clock out."
+        />
+
+        <Reveal
+          className="cert-filters"
+          delay={0.05}
+          role="group"
+          aria-label="Filter certificates by issuer"
         >
-            <motion.div
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-            >
-                <div className="section-box">
-                    <div className="skill-set">
-                        {
-                            arrCertificateData.map((cert, index) => {
-                                return (
-                                    <a href={cert.href} key={index} target="_blank" title={cert.name} rel="noreferrer">
-                                        <img
-                                            className="certificate-img"
-                                            src={require(`./../resources/images/certificates/thumbnail_${index + 1}.jpg`)}
-                                            alt={cert.name}
-                                        />
-                                    </a>
-                                );
-                            })
-                        }
-                    </div>
-                </div>
-            </motion.div>
-        </Section>
-    )
+          {certificateIssuers.map((issuer) => {
+            const count =
+              issuer === 'All'
+                ? certificates.length
+                : certificates.filter((cert) => cert.issuer === issuer).length;
+            const isActive = filter === issuer;
+
+            return (
+              <button
+                key={issuer}
+                type="button"
+                className={`cert-filter${isActive ? ' is-active' : ''}`}
+                onClick={() => setFilter(issuer)}
+                aria-pressed={isActive}
+              >
+                {issuer}
+                <span className="cert-filter__count">{count}</span>
+              </button>
+            );
+          })}
+        </Reveal>
+
+        <motion.div layout className="cert-grid">
+          <AnimatePresence mode="popLayout" initial={false}>
+            {filtered.map((cert) => (
+              <motion.a
+                key={cert.id}
+                layout
+                href={cert.href}
+                target="_blank"
+                rel="noreferrer"
+                className="cert-card card"
+                initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, ease: EASE }}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+              >
+                <span className="cert-card__thumb">
+                  <img src={cert.image} alt={cert.imageAlt} loading="lazy" />
+                </span>
+                <span className="cert-card__body">
+                  <span className="cert-card__issuer">{cert.issuer}</span>
+                  <span className="cert-card__name">{cert.name}</span>
+                  <span className="cert-card__arrow" aria-hidden="true">
+                    <ArrowUpRightIcon size={15} />
+                  </span>
+                </span>
+              </motion.a>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    </section>
+  );
 }
