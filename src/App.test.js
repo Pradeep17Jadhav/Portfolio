@@ -20,8 +20,8 @@ test('renders the portfolio hero and primary navigation', () => {
     'https://www.npmjs.com/package/@pradeepjadhav/trading-reload-chart'
   );
   expect(
-    screen.getByRole('link', { name: /gloomp — open in chrome web store/i })
-  ).toBeInTheDocument();
+    screen.getByRole('link', { name: /gloomp — visit website/i })
+  ).toHaveAttribute('href', 'https://gloomp.pradeepjadhav.com/');
   expect(
     screen.getByRole('link', { name: /moneyreload — open live app/i })
   ).toHaveAttribute('href', 'https://moneyreload.pradeepjadhav.com/');
