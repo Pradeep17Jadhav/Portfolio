@@ -560,16 +560,34 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-                <a
-                  className="project-link"
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${project.title} — ${project.linkLabel || 'View on GitHub'}`}
-                >
-                  {project.linkLabel || 'View on GitHub'}
-                  <ArrowUpRightIcon size={16} />
-                </a>
+                {project.links ? (
+                  <div className="project-links">
+                    {project.links.map((link) => (
+                      <a
+                        key={link.href}
+                        className="project-link"
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${project.title} — ${link.label}`}
+                      >
+                        {link.label}
+                        <ArrowUpRightIcon size={16} />
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <a
+                    className="project-link"
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${project.title} — ${project.linkLabel || 'View on GitHub'}`}
+                  >
+                    {project.linkLabel || 'View on GitHub'}
+                    <ArrowUpRightIcon size={16} />
+                  </a>
+                )}
               </div>
             </Reveal>
           ))}

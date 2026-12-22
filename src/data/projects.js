@@ -54,8 +54,16 @@ export const projects = [
     desc: 'A privacy-first annotation and drawing extension that turns any webpage into a canvas — pens, shapes, text, laser pointer, screenshots and sticky drawings, all stored locally.',
     tags: ['Chrome Extension', 'JavaScript', 'Canvas', 'UX'],
     art: 'gloomp',
-    href: 'https://gloomp.pradeepjadhav.com/',
-    linkLabel: 'Visit website',
+    links: [
+      {
+        label: 'Visit website',
+        href: 'https://gloomp.pradeepjadhav.com/',
+      },
+      {
+        label: 'Chrome Web Store',
+        href: 'https://chromewebstore.google.com/detail/gloomp-web-annotation-and/jcjeadkmbepodobpdbnppklheidlbmjd',
+      },
+    ],
   },
   {
     id: 'ping',

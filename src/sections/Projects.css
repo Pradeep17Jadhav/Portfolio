@@ -223,6 +223,23 @@
   padding-top: 22px;
 }
 
+.project-card__body .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.project-card__body .project-links .project-link {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.project-card__body .project-links .project-link:first-child {
+  color: var(--accent-text);
+}
+
 /* -------------------------------- Responsive ------------------------------ */
 
 @media (max-width: 1000px) {

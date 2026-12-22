@@ -23,6 +23,12 @@ test('renders the portfolio hero and primary navigation', () => {
     screen.getByRole('link', { name: /gloomp — visit website/i })
   ).toHaveAttribute('href', 'https://gloomp.pradeepjadhav.com/');
   expect(
+    screen.getByRole('link', { name: /gloomp — chrome web store/i })
+  ).toHaveAttribute(
+    'href',
+    'https://chromewebstore.google.com/detail/gloomp-web-annotation-and/jcjeadkmbepodobpdbnppklheidlbmjd'
+  );
+  expect(
     screen.getByRole('link', { name: /moneyreload — open live app/i })
   ).toHaveAttribute('href', 'https://moneyreload.pradeepjadhav.com/');
 });
