@@ -42,6 +42,8 @@
           ? stored
           : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
+        // uireload's own attribute: only for a saved choice, as `useColorScheme` does
+        if (theme === stored) document.documentElement.setAttribute('data-uir-scheme', theme);
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }

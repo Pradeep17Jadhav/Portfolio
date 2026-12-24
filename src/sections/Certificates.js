@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Chip } from 'uireload/components/chip';
+import { Container } from 'uireload/components/container';
+import { Tile } from 'uireload/components/tile';
 import SectionHeading from '../components/SectionHeading';
 import Reveal from '../components/Reveal';
 import { certificates, certificateIssuers } from '../data/certificates';
@@ -7,6 +10,8 @@ import { ArrowUpRightIcon } from '../components/Icons';
 import './Certificates.css';
 
 const EASE = [0.22, 1, 0.36, 1];
+const MotionTile = motion.create(Tile);
+const filterParts = { label: 'cert-filter__label' };
 
 export default function Certificates() {
   const [filter, setFilter] = useState('All');
@@ -26,7 +31,7 @@ export default function Certificates() {
       className="section section--tint certificates"
       aria-label="Certifications"
     >
-      <div className="container">
+      <Container>
         <SectionHeading
           index="06"
           eyebrow="Certifications"
@@ -49,19 +54,20 @@ export default function Certificates() {
               issuer === 'All'
                 ? certificates.length
                 : certificates.filter((cert) => cert.issuer === issuer).length;
-            const isActive = filter === issuer;
 
             return (
-              <button
+              <Chip
                 key={issuer}
-                type="button"
-                className={`cert-filter${isActive ? ' is-active' : ''}`}
+                intent="button"
+                variant="outlined"
+                className="cert-filter"
+                classNames={filterParts}
+                selected={filter === issuer}
                 onClick={() => setFilter(issuer)}
-                aria-pressed={isActive}
               >
                 {issuer}
                 <span className="cert-filter__count">{count}</span>
-              </button>
+              </Chip>
             );
           })}
         </Reveal>
@@ -69,7 +75,7 @@ export default function Certificates() {
         <motion.div layout className="cert-grid">
           <AnimatePresence mode="popLayout" initial={false}>
             {filtered.map((cert) => (
-              <motion.a
+              <MotionTile
                 key={cert.id}
                 layout
                 href={cert.href}
@@ -89,14 +95,14 @@ export default function Certificates() {
                   <span className="cert-card__issuer">{cert.issuer}</span>
                   <span className="cert-card__name">{cert.name}</span>
                   <span className="cert-card__arrow" aria-hidden="true">
-                    <ArrowUpRightIcon size={15} />
+                    <ArrowUpRightIcon size="15px" />
                   </span>
                 </span>
-              </motion.a>
+              </MotionTile>
             ))}
           </AnimatePresence>
         </motion.div>
-      </div>
+      </Container>
     </section>
   );
 }

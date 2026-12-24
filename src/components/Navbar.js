@@ -1,5 +1,13 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useScroll } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useScroll } from 'framer-motion';
+import { useMediaQuery } from 'uireload';
+import { Avatar } from 'uireload/components/avatar';
+import { Button } from 'uireload/components/button';
+import { Container } from 'uireload/components/container';
+import { Dialog } from 'uireload/components/dialog';
+import { IconButton } from 'uireload/components/icon-button';
+import { Link } from 'uireload/components/link';
+import { Navbar as UirNavbar } from 'uireload/components/navbar';
 import { navLinks, profile } from '../data/profile';
 import useTheme from '../hooks/useTheme';
 import useScrollSpy from '../hooks/useScrollSpy';
@@ -14,7 +22,17 @@ import {
 import './Navbar.css';
 
 const sectionIds = navLinks.map((link) => link.id);
+const navItems = navLinks.map(({ id, label }) => ({ id, label, href: `#${id}` }));
+const navParts = {
+  brand: 'navbar__brand',
+  list: 'nav-links',
+  item: 'nav-item',
+  link: 'nav-link',
+  actions: 'nav-actions',
+};
+const menuParts = { content: 'mobile-menu__content' };
 const EASE = [0.22, 1, 0.36, 1];
+const MotionContainer = motion.create(Container);
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -22,6 +40,8 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const activeId = useScrollSpy(sectionIds);
   const { scrollYProgress } = useScroll();
+  const wide = useMediaQuery('(min-width: 1101px)');
+  const closeRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -30,27 +50,10 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  /* The menu button only exists on narrow screens, so the menu goes when the window grows. */
   useEffect(() => {
-    if (!open) return undefined;
-
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') setOpen(false);
-    };
-    const onResize = () => {
-      if (window.innerWidth > 1100) setOpen(false);
-    };
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', onKeyDown);
-    window.addEventListener('resize', onResize);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', onKeyDown);
-      window.removeEventListener('resize', onResize);
-    };
-  }, [open]);
+    if (wide) setOpen(false);
+  }, [wide]);
 
   const closeMenu = () => setOpen(false);
   const themeLabel = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`;
@@ -64,157 +67,149 @@ export default function Navbar() {
       />
 
       <header className={`nav-wrap${scrolled ? ' is-scrolled' : ''}`}>
-        <nav className="navbar" aria-label="Primary">
-          <a href="#top" className="nav-brand" aria-label={`${profile.name} — back to top`}>
-            <span className="nav-brand__mark">{profile.initials}</span>
-            <span className="nav-brand__name">{profile.name}</span>
-          </a>
-
-          <ul className="nav-links">
-            {navLinks.map((link) => {
-              const isActive = activeId === link.id;
-              return (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    className={`nav-link${isActive ? ' is-active' : ''}`}
-                    aria-current={isActive ? 'true' : undefined}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="nav-actions">
-            <button
-              type="button"
-              className="icon-btn nav-theme"
-              onClick={toggleTheme}
-              aria-label={themeLabel}
-              title={themeLabel}
-            >
-              {theme === 'dark' ? <SunIcon size={17} /> : <MoonIcon size={17} />}
-            </button>
-            <a href="#contact" className="btn btn--primary btn--sm nav-cta">
-              Let&rsquo;s talk
-              <ArrowUpRightIcon size={16} />
-            </a>
-            <button
-              type="button"
-              className="icon-btn nav-burger"
-              aria-label="Open menu"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={() => setOpen(true)}
-            >
-              <MenuIcon size={20} />
-            </button>
-          </div>
-        </nav>
+        <UirNavbar
+          className="navbar"
+          classNames={navParts}
+          label="Primary"
+          items={navItems}
+          current={activeId}
+          brand={
+            <Link href="#top" className="nav-brand" aria-label={`${profile.name} — back to top`}>
+              <Avatar className="nav-brand__mark" variant="rounded" initials={profile.initials} />
+              <span className="nav-brand__name">{profile.name}</span>
+            </Link>
+          }
+          actions={
+            <>
+              <IconButton
+                className="icon-btn nav-theme"
+                onClick={toggleTheme}
+                aria-label={themeLabel}
+                title={themeLabel}
+              >
+                {theme === 'dark' ? <SunIcon size="17px" /> : <MoonIcon size="17px" />}
+              </IconButton>
+              <Button
+                href="#contact"
+                variant="solid"
+                size="sm"
+                className="btn nav-cta"
+                endIcon={<ArrowUpRightIcon size="16px" />}
+              >
+                Let&rsquo;s talk
+              </Button>
+              <IconButton
+                className="icon-btn nav-burger"
+                aria-label="Open menu"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                onClick={() => setOpen(true)}
+              >
+                <MenuIcon size="20px" />
+              </IconButton>
+            </>
+          }
+        />
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            className="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
+      <Dialog
+        id="mobile-menu"
+        className="mobile-menu"
+        classNames={menuParts}
+        label="Site menu"
+        fullScreen
+        backdrop="clear"
+        open={open}
+        onOpenChange={setOpen}
+        initialFocus={closeRef}
+      >
+        <Container className="mobile-menu__bar">
+          <Link href="#top" className="nav-brand" onClick={closeMenu}>
+            <Avatar className="nav-brand__mark" variant="rounded" initials={profile.initials} />
+            <span className="nav-brand__name">{profile.name}</span>
+          </Link>
+          <div className="nav-actions">
+            <IconButton className="icon-btn" onClick={toggleTheme} aria-label={themeLabel}>
+              {theme === 'dark' ? <SunIcon size="17px" /> : <MoonIcon size="17px" />}
+            </IconButton>
+            <IconButton
+              ref={closeRef}
+              className="icon-btn"
+              aria-label="Close menu"
+              onClick={closeMenu}
+            >
+              <CloseIcon size="20px" />
+            </IconButton>
+          </div>
+        </Container>
+
+        <MotionContainer
+          as="ul"
+          className="mobile-menu__links"
+          initial="hidden"
+          animate="show"
+          variants={{ show: { transition: { staggerChildren: 0.055, delayChildren: 0.05 } } }}
+        >
+          {navLinks.map((link, index) => (
+            <motion.li
+              key={link.id}
+              variants={{
+                hidden: { opacity: 0, y: 26 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
+              }}
+            >
+              <Link
+                href={`#${link.id}`}
+                onClick={closeMenu}
+                className={activeId === link.id ? 'is-active' : ''}
+              >
+                <span className="mobile-menu__idx">0{index + 1}</span>
+                <span>{link.label}</span>
+                <ArrowUpRightIcon size="22px" />
+              </Link>
+            </motion.li>
+          ))}
+        </MotionContainer>
+
+        <MotionContainer
+          className="mobile-menu__footer"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.34, duration: 0.5, ease: EASE }}
+        >
+          <Button
+            href="#contact"
+            variant="solid"
+            tone="primary"
+            fullWidth
+            className="btn mobile-menu__cta"
+            onClick={closeMenu}
+            endIcon={<ArrowUpRightIcon size="18px" />}
           >
-            <div className="mobile-menu__bar container">
-              <a href="#top" className="nav-brand" onClick={closeMenu}>
-                <span className="nav-brand__mark">{profile.initials}</span>
-                <span className="nav-brand__name">{profile.name}</span>
-              </a>
-              <div className="nav-actions">
-                <button
-                  type="button"
+            Start a conversation
+          </Button>
+          <Link className="mobile-menu__mail" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </Link>
+          <div className="mobile-menu__socials">
+            {profile.socials.map((social) => {
+              const Icon = iconMap[social.icon];
+              return (
+                <IconButton
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={social.label}
                   className="icon-btn"
-                  onClick={toggleTheme}
-                  aria-label={themeLabel}
                 >
-                  {theme === 'dark' ? <SunIcon size={17} /> : <MoonIcon size={17} />}
-                </button>
-                <button
-                  type="button"
-                  className="icon-btn"
-                  aria-label="Close menu"
-                  onClick={closeMenu}
-                  autoFocus
-                >
-                  <CloseIcon size={20} />
-                </button>
-              </div>
-            </div>
-
-            <motion.ul
-              className="mobile-menu__links container"
-              initial="hidden"
-              animate="show"
-              variants={{ show: { transition: { staggerChildren: 0.055, delayChildren: 0.05 } } }}
-            >
-              {navLinks.map((link, index) => (
-                <motion.li
-                  key={link.id}
-                  variants={{
-                    hidden: { opacity: 0, y: 26 },
-                    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } },
-                  }}
-                >
-                  <a
-                    href={`#${link.id}`}
-                    onClick={closeMenu}
-                    className={activeId === link.id ? 'is-active' : ''}
-                  >
-                    <span className="mobile-menu__idx">0{index + 1}</span>
-                    <span>{link.label}</span>
-                    <ArrowUpRightIcon size={22} />
-                  </a>
-                </motion.li>
-              ))}
-            </motion.ul>
-
-            <motion.div
-              className="mobile-menu__footer container"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.34, duration: 0.5, ease: EASE }}
-            >
-              <a href="#contact" onClick={closeMenu} className="btn btn--accent mobile-menu__cta">
-                Start a conversation
-                <ArrowUpRightIcon size={18} />
-              </a>
-              <a className="mobile-menu__mail" href={`mailto:${profile.email}`}>
-                {profile.email}
-              </a>
-              <div className="mobile-menu__socials">
-                {profile.socials.map((social) => {
-                  const Icon = iconMap[social.icon];
-                  return (
-                    <a
-                      key={social.id}
-                      href={social.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={social.label}
-                      className="icon-btn"
-                    >
-                      <Icon size={17} />
-                    </a>
-                  );
-                })}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  <Icon size="17px" />
+                </IconButton>
+              );
+            })}
+          </div>
+        </MotionContainer>
+      </Dialog>
     </>
   );
 }

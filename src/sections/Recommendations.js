@@ -1,8 +1,15 @@
+import { forwardRef } from 'react';
+import { Avatar } from 'uireload/components/avatar';
+import { Container } from 'uireload/components/container';
+import { Text } from 'uireload/components/text';
+import { Tile } from 'uireload/components/tile';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import { recommendations } from '../data/recommendations';
 import { LinkedinIcon } from '../components/Icons';
 import './Recommendations.css';
+
+const FigureTile = forwardRef((props, ref) => <Tile as="figure" {...props} ref={ref} />);
 
 export default function Recommendations() {
   return (
@@ -11,7 +18,7 @@ export default function Recommendations() {
       className="section recommendations"
       aria-label="Recommendations"
     >
-      <div className="container">
+      <Container>
         <SectionHeading
           index="03"
           eyebrow="Recommendations"
@@ -26,7 +33,7 @@ export default function Recommendations() {
         <div className="recs__grid">
           {recommendations.map((rec, index) => (
             <Reveal
-              as="figure"
+              as={FigureTile}
               key={rec.id}
               className="rec-card"
               delay={index * 0.1}
@@ -43,25 +50,23 @@ export default function Recommendations() {
 
               <blockquote className="rec-card__quote">
                 {rec.quote.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
+                  <Text key={i}>{paragraph}</Text>
                 ))}
               </blockquote>
 
               <figcaption className="rec-card__person">
-                <span className="rec-card__avatar" aria-hidden="true">
-                  {rec.initials}
-                </span>
+                <Avatar className="rec-card__avatar" initials={rec.initials} aria-hidden="true" />
                 <span className="rec-card__who">
                   <span className="rec-card__name">{rec.name}</span>
                   <span className="rec-card__headline">{rec.headline}</span>
                   <span className="rec-card__relation">{rec.relationship}</span>
                 </span>
-                <LinkedinIcon size={16} className="rec-card__li" aria-label="Recommendation from LinkedIn" />
+                <LinkedinIcon size="16px" className="rec-card__li" aria-label="Recommendation from LinkedIn" />
               </figcaption>
             </Reveal>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -1,24 +1,19 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
+import { useColorScheme } from 'uireload';
 
+/* The script in `public/index.html` reads the same key. */
 const STORAGE_KEY = 'pj-theme';
 
-function getInitialTheme() {
-  if (typeof document !== 'undefined') {
-    const attr = document.documentElement.getAttribute('data-theme');
-    if (attr === 'dark' || attr === 'light') return attr;
-  }
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  return 'light';
-}
-
+/**
+ * The site's theme, kept by uireload's `useColorScheme`: it saves the choice, follows the system until
+ * there is one, and keeps open tabs in step. `data-theme` is what `styles/tokens.css` is keyed on.
+ */
 export default function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme);
+  const { scheme, setPreference } = useColorScheme({ storageKey: STORAGE_KEY });
+  const theme = scheme === 'dark' ? 'dark' : 'light';
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.setAttribute('data-theme', theme);
+    document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#09090a' : '#f3f0e9');
   }, [theme]);
@@ -27,17 +22,8 @@ export default function useTheme() {
     const root = document.documentElement;
     root.classList.add('theme-transition');
     window.setTimeout(() => root.classList.remove('theme-transition'), 420);
-
-    setTheme((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark';
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next);
-      } catch (err) {
-        /* storage can be unavailable in private mode — ignore */
-      }
-      return next;
-    });
-  }, []);
+    setPreference(theme === 'dark' ? 'light' : 'dark');
+  }, [setPreference, theme]);
 
   return { theme, toggleTheme };
 }

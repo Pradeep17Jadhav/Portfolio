@@ -25,9 +25,7 @@
 }
 
 .skill-group__icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+  border: 0;
   width: 42px;
   height: 42px;
   border-radius: 13px;
@@ -55,6 +53,10 @@
 .skill-group__count {
   margin-left: auto;
   align-self: flex-start;
+  min-height: 0;
+  background: transparent;
+  line-height: 1.6;
+  user-select: auto;
   padding: 3px 9px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -71,10 +73,12 @@
 }
 
 .skill-item {
-  display: inline-flex;
-  align-items: center;
+  min-height: 0;
+  line-height: 1.6;
+  user-select: auto;
   gap: 8px;
   padding: 6px 13px 6px 7px;
+  background: transparent;
   border: 1px solid var(--border);
   border-radius: 999px;
   font-size: 0.86rem;
@@ -108,10 +112,11 @@
 }
 
 .skill-extra {
-  display: inline-flex;
-  align-items: center;
+  min-height: 0;
+  user-select: auto;
   padding: 7px 12px;
   border: 1px dashed var(--border-strong);
+  background: transparent;
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.7rem;

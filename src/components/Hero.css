@@ -60,9 +60,10 @@
 }
 
 .hero__badge {
-  display: inline-flex;
-  align-items: center;
   gap: 10px;
+  min-height: 0;
+  line-height: 1.6;
+  user-select: auto;
   padding: 8px 15px 8px 13px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -217,6 +218,7 @@
 }
 
 .code-card {
+  display: block;
   --code-key: #2050c8;
   --code-str: #12784a;
   overflow: hidden;
@@ -316,8 +318,6 @@
 }
 
 .stat-card {
-  display: flex;
-  flex-direction: column;
   gap: 3px;
   padding: 17px 16px 15px;
   border: 1px solid var(--border);

@@ -1,6 +1,6 @@
 # Pradeep Jadhav — Portfolio
 
-A modern, responsive personal + professional portfolio built with React (Create React App), Framer Motion and hand-rolled CSS design tokens. Zero UI libraries, no CDN CSS frameworks.
+A modern, responsive personal + professional portfolio built with React (Create React App), Framer Motion and the [uireload](https://www.npmjs.com/package/uireload) component library, themed with the site's own CSS design tokens.
 
 ## Highlights
 
@@ -16,10 +16,11 @@ A modern, responsive personal + professional portfolio built with React (Create 
 public/               index.html (meta, OG, fonts, theme script, GA), assets, resume
 src/
   components/         Navbar, Hero, Marquee, Footer, Reveal, SectionHeading, Icons
+  config/             uireload.js (default props for uireload components)
   sections/           About, Experience, Recommendations, Skills, Projects, Certificates, Life, Contact
   data/               profile, about, experience, recommendations, skills, projects, certificates, personal
   hooks/              useTheme, useScrollSpy
-  styles/             tokens.css, base.css (palette, type, spacing, utilities)
+  styles/             tokens.css, base.css (palette, type, spacing, utilities), uireload.css (library theme), layers.css
   pages/Homepage.js   composition order
 ```
 
@@ -36,6 +37,7 @@ src/
 | Certificates (auto-grouped by issuer filter) | `src/data/certificates.js` |
 | Life / off-the-clock copy, photos, social links | `src/data/personal.js` |
 | Theme colours, fonts, radii, shadows | `src/styles/tokens.css` |
+| uireload theme tokens and default props | `src/styles/uireload.css`, `src/config/uireload.js` |
 
 ## Scripts
 
@@ -48,4 +50,5 @@ npm run build             # production build into build/
 ## Notes
 
 - Node 18+ recommended (built and tested on Node 22).
+- uireload needs Chrome or Edge 111, Firefox 121 or Safari 16.4 and later. How it is set up is in `AGENTS.md`.
 - Resume PDF lives at `src/resources/resume/Resume_Pradeep.pdf`; images under `src/resources/images/` and `public/assets/`.

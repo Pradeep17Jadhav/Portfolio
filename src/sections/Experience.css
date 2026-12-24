@@ -47,6 +47,7 @@
 .exp-item::before {
   content: '';
   position: absolute;
+  display: block;
   left: 0;
   top: 26px;
   bottom: 26px;
@@ -84,9 +85,6 @@
 }
 
 .exp-item__logo {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
   width: 54px;
   height: 54px;
   padding: 9px;
@@ -97,8 +95,11 @@
 }
 
 .exp-item__logo img {
+  align-self: flex-start;
   width: 100%;
-  height: 100%;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
   object-fit: contain;
 }
 
@@ -170,7 +171,13 @@
 }
 
 .exp-item__panel {
-  overflow: hidden;
+  --uir-collapse-duration: 0.4s;
+  opacity: 0;
+  transition: grid-template-rows 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
+}
+
+.exp-item__panel[data-open] {
+  opacity: 1;
 }
 
 .exp-item__panel-inner {

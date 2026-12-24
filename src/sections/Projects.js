@@ -1,9 +1,17 @@
+import { Button } from 'uireload/components/button';
+import { Chip } from 'uireload/components/chip';
+import { Container } from 'uireload/components/container';
+import { Link } from 'uireload/components/link';
+import { Text } from 'uireload/components/text';
+import { Tile } from 'uireload/components/tile';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import { featuredProject, projects } from '../data/projects';
 import { profile } from '../data/profile';
 import { ArrowUpRightIcon, GithubIcon, SparkleIcon } from '../components/Icons';
 import './Projects.css';
+
+const badgeParts = { icon: 'project-featured__badge-icon' };
 
 function ProjectArt({ variant }) {
   if (variant === 'ping') {
@@ -461,7 +469,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="section projects" aria-label="Projects">
-      <div className="container">
+      <Container>
         <SectionHeading
           index="05"
           eyebrow="Projects"
@@ -472,19 +480,20 @@ export default function Projects() {
           }
           sub="Experiments, products and weekend builds — the places where I try new ideas, break things and learn in public."
           aside={
-            <a
-              className="btn btn--ghost btn--sm"
+            <Button
+              className="btn"
+              size="sm"
               href={githubUrl}
               target="_blank"
               rel="noreferrer"
+              startIcon={<GithubIcon size="16px" />}
             >
-              <GithubIcon size={16} />
               More on GitHub
-            </a>
+            </Button>
           }
         />
 
-        <Reveal className="project-featured card" y={30}>
+        <Reveal as={Tile} className="project-featured card" y={30}>
           <a
             className="project-featured__media"
             href={featuredProject.links[0].href}
@@ -497,10 +506,13 @@ export default function Projects() {
               alt={featuredProject.imageAlt}
               loading="lazy"
             />
-            <span className="project-featured__badge">
-              <SparkleIcon size={11} />
+            <Chip
+              className="project-featured__badge"
+              classNames={badgeParts}
+              icon={<SparkleIcon size="11px" />}
+            >
               {featuredProject.type}
-            </span>
+            </Chip>
           </a>
 
           <div className="project-featured__body">
@@ -508,18 +520,20 @@ export default function Projects() {
               <span className="project-index">{featuredProject.index}</span>
               <span className="project-tagline">{featuredProject.tagline}</span>
             </div>
-            <h3 className="project-featured__title">{featuredProject.title}</h3>
-            <p className="project-featured__desc">{featuredProject.desc}</p>
+            <Text variant="h3" className="project-featured__title">
+              {featuredProject.title}
+            </Text>
+            <Text className="project-featured__desc">{featuredProject.desc}</Text>
             <div className="project-tags">
               {featuredProject.tags.map((tag) => (
-                <span className="chip" key={tag}>
+                <Chip className="chip" key={tag}>
                   {tag}
-                </span>
+                </Chip>
               ))}
             </div>
             <div className="project-featured__links">
               {featuredProject.links.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   className="project-link"
                   href={link.href}
@@ -527,8 +541,8 @@ export default function Projects() {
                   rel="noreferrer"
                 >
                   {link.label}
-                  <ArrowUpRightIcon size={16} />
-                </a>
+                  <ArrowUpRightIcon size="16px" />
+                </Link>
               ))}
             </div>
           </div>
@@ -537,6 +551,7 @@ export default function Projects() {
         <div className="projects__grid">
           {projects.map((project, index) => (
             <Reveal
+              as={Tile}
               key={project.id}
               className="project-card card"
               delay={index * 0.07}
@@ -551,19 +566,21 @@ export default function Projects() {
                   <span className="project-index">{project.index}</span>
                   <span className="project-tagline">{project.tagline}</span>
                 </div>
-                <h3 className="project-card__title">{project.title}</h3>
-                <p className="project-card__desc">{project.desc}</p>
+                <Text variant="h3" className="project-card__title">
+                  {project.title}
+                </Text>
+                <Text className="project-card__desc">{project.desc}</Text>
                 <div className="project-tags">
                   {project.tags.map((tag) => (
-                    <span className="chip" key={tag}>
+                    <Chip className="chip" key={tag}>
                       {tag}
-                    </span>
+                    </Chip>
                   ))}
                 </div>
                 {project.links ? (
                   <div className="project-links">
                     {project.links.map((link) => (
-                      <a
+                      <Link
                         key={link.href}
                         className="project-link"
                         href={link.href}
@@ -572,12 +589,12 @@ export default function Projects() {
                         aria-label={`${project.title} — ${link.label}`}
                       >
                         {link.label}
-                        <ArrowUpRightIcon size={16} />
-                      </a>
+                        <ArrowUpRightIcon size="16px" />
+                      </Link>
                     ))}
                   </div>
                 ) : (
-                  <a
+                  <Link
                     className="project-link"
                     href={project.href}
                     target="_blank"
@@ -585,14 +602,14 @@ export default function Projects() {
                     aria-label={`${project.title} — ${project.linkLabel || 'View on GitHub'}`}
                   >
                     {project.linkLabel || 'View on GitHub'}
-                    <ArrowUpRightIcon size={16} />
-                  </a>
+                    <ArrowUpRightIcon size="16px" />
+                  </Link>
                 )}
               </div>
             </Reveal>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -4,7 +4,13 @@
 }
 
 .contact-card {
+  /* This card is dark in both themes, so the components in it take the inverse palette. */
+  --uir-text: var(--inverse-text);
+  --uir-neutral-text: var(--inverse-text);
+  --uir-neutral-on-wash: var(--inverse-text);
+  --uir-border-strong: rgba(244, 241, 233, 0.28);
   position: relative;
+  display: block;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(30px, 6vw, 88px);
@@ -20,6 +26,8 @@
   position: absolute;
   inset: 0;
   z-index: -1;
+  display: block;
+  width: auto;
   background-image: linear-gradient(rgba(244, 241, 233, 0.055) 1px, transparent 1px),
     linear-gradient(90deg, rgba(244, 241, 233, 0.055) 1px, transparent 1px);
   background-size: 64px 64px;
@@ -78,16 +86,21 @@
 }
 
 .contact-card__copy {
+  --btn-hover-bg: rgba(244, 241, 233, 0.08);
+  --btn-hover-border: rgba(244, 241, 233, 0.5);
   position: relative;
+  overflow: visible;
 }
 
 .contact-card__email {
+  display: block;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 450;
 }
 
 .contact-card__copied {
+  line-height: 1;
   position: absolute;
   top: -40px;
   left: 50%;

@@ -1,27 +1,38 @@
+import { SectionHeader } from 'uireload/components/section-header';
 import Reveal from './Reveal';
+
+const parts = {
+  copy: 'section-head__main',
+  eyebrow: 'section-eyebrow',
+  title: 'section-title',
+  description: 'section-sub',
+  actions: 'section-head__aside',
+};
 
 export default function SectionHeading({ index, eyebrow, title, sub, aside }) {
   return (
-    <div className="section-head">
-      <div className="section-head__main">
-        <Reveal as="p" className="eyebrow" y={14}>
+    <SectionHeader
+      className="section-head"
+      classNames={parts}
+      eyebrow={
+        <Reveal as="span" className="eyebrow" y={14}>
           {index ? `${index} — ` : ''}
           {eyebrow}
         </Reveal>
-        <Reveal as="h2" className="section-title" delay={0.06}>
+      }
+      title={
+        <Reveal as="span" className="section-head__line" delay={0.06}>
           {title}
         </Reveal>
-        {sub ? (
-          <Reveal as="p" className="section-sub" delay={0.12}>
+      }
+      description={
+        sub ? (
+          <Reveal as="span" className="section-head__line" delay={0.12}>
             {sub}
           </Reveal>
-        ) : null}
-      </div>
-      {aside ? (
-        <Reveal className="section-head__aside" delay={0.15}>
-          {aside}
-        </Reveal>
-      ) : null}
-    </div>
+        ) : null
+      }
+      actions={aside ? <Reveal delay={0.15}>{aside}</Reveal> : null}
+    />
   );
 }

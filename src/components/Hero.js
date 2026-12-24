@@ -1,5 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useInterval } from 'uireload';
+import { Button } from 'uireload/components/button';
+import { Chip } from 'uireload/components/chip';
+import { Container } from 'uireload/components/container';
+import { IconButton } from 'uireload/components/icon-button';
+import { Link } from 'uireload/components/link';
+import { Text } from 'uireload/components/text';
+import { Tile } from 'uireload/components/tile';
 import { heroStats, profile } from '../data/profile';
 import {
   ArrowDownIcon,
@@ -10,18 +18,19 @@ import {
 import './Hero.css';
 
 const EASE = [0.22, 1, 0.36, 1];
+const MotionChip = motion.create(Chip);
+const MotionContainer = motion.create(Container);
+const MotionText = motion.create(Text);
+const badgeParts = { dot: 'status-dot' };
 
 function RotatingRole({ roles }) {
   const [index, setIndex] = useState(0);
   const reduceMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (reduceMotion || roles.length < 2) return undefined;
-    const id = window.setInterval(() => {
-      setIndex((prev) => (prev + 1) % roles.length);
-    }, 2800);
-    return () => window.clearInterval(id);
-  }, [reduceMotion, roles.length]);
+  useInterval(
+    () => setIndex((prev) => (prev + 1) % roles.length),
+    reduceMotion || roles.length < 2 ? null : 2800
+  );
 
   if (reduceMotion) {
     return <span className="hero-role__static">{roles[0]}</span>;
@@ -71,14 +80,13 @@ export default function Hero() {
       <div className="hero__glow hero__glow--one" aria-hidden="true" />
       <div className="hero__glow hero__glow--two" aria-hidden="true" />
 
-      <div className="container hero__grid">
+      <Container className="hero__grid">
         <div className="hero__copy">
-          <motion.div className="hero__badge" {...fadeUp(0.05)}>
-            <span className="status-dot" aria-hidden="true" />
+          <MotionChip className="hero__badge" classNames={badgeParts} dot {...fadeUp(0.05)}>
             {profile.roleBadge}
-          </motion.div>
+          </MotionChip>
 
-          <h1 className="hero__title">
+          <Text variant="h1" className="hero__title">
             <span className="hero__line">
               <motion.span className="hero__first" {...lineReveal(0.1)}>
                 {profile.firstName}
@@ -90,30 +98,34 @@ export default function Hero() {
                 <span className="hero__dot">.</span>
               </motion.span>
             </span>
-          </h1>
+          </Text>
 
-          <motion.p className="hero__role-row" {...fadeUp(0.34)}>
+          <MotionText className="hero__role-row" {...fadeUp(0.34)}>
             <span>I&rsquo;m a</span>
             <RotatingRole roles={profile.roles} />
-          </motion.p>
+          </MotionText>
 
-          <motion.p className="hero__lede" {...fadeUp(0.42)}>
+          <MotionText className="hero__lede" {...fadeUp(0.42)}>
             {profile.heroLede}
-          </motion.p>
+          </MotionText>
 
           <motion.div className="hero__actions" {...fadeUp(0.5)}>
-            <a href="#projects" className="btn btn--primary">
+            <Button
+              href="#projects"
+              variant="solid"
+              className="btn"
+              endIcon={<ArrowDownIcon size="17px" className="btn__arrow-down" />}
+            >
               Explore my work
-              <ArrowDownIcon size={17} className="btn__arrow-down" />
-            </a>
-            <a
-              className="btn btn--ghost"
+            </Button>
+            <Button
+              className="btn"
               href={profile.resumeDownloadUrl}
               download={profile.resumeDownloadName}
+              endIcon={<DownloadIcon size="17px" />}
             >
               Download résumé
-              <DownloadIcon size={17} />
-            </a>
+            </Button>
           </motion.div>
 
           <motion.div className="hero__socials" {...fadeUp(0.58)}>
@@ -121,7 +133,7 @@ export default function Hero() {
             {profile.socials.map((social) => {
               const Icon = iconMap[social.icon];
               return (
-                <a
+                <IconButton
                   key={social.id}
                   href={social.url}
                   target="_blank"
@@ -130,15 +142,15 @@ export default function Hero() {
                   aria-label={social.label}
                   title={social.label}
                 >
-                  <Icon size={17} />
-                </a>
+                  <Icon size="17px" />
+                </IconButton>
               );
             })}
           </motion.div>
         </div>
 
         <motion.div className="hero__visual" {...(reduceMotion ? {} : fadeUp(0.36))}>
-          <div className="code-card">
+          <Tile className="code-card">
             <div className="code-card__bar">
               <span className="code-card__dots" aria-hidden="true">
                 <i />
@@ -167,18 +179,18 @@ export default function Hero() {
                 {'}'};
               </code>
             </pre>
-          </div>
+          </Tile>
 
           <div className="hero__stats">
             {heroStats.map((stat) => (
-              <div className="stat-card" key={stat.label}>
+              <Tile className="stat-card" key={stat.label}>
                 <span className="stat-card__value">{stat.value}</span>
                 <span className="stat-card__label">{stat.label}</span>
-              </div>
+              </Tile>
             ))}
           </div>
 
-          <a
+          <Link
             href="#contact"
             className="orbit-badge"
             aria-label="Let&rsquo;s build something — jump to contact"
@@ -197,19 +209,19 @@ export default function Hero() {
               </text>
             </svg>
             <span className="orbit-badge__center" aria-hidden="true">
-              <ArrowUpRightIcon size={21} />
+              <ArrowUpRightIcon size="21px" />
             </span>
-          </a>
+          </Link>
         </motion.div>
-      </div>
+      </Container>
 
-      <motion.div className="container hero__scroll-row" {...fadeUp(0.8)}>
-        <a href="#about" className="hero__scroll">
+      <MotionContainer className="hero__scroll-row" {...fadeUp(0.8)}>
+        <Link href="#about" className="hero__scroll">
           <span className="hero__scroll-line" aria-hidden="true" />
           Scroll to explore
-          <ArrowDownIcon size={14} />
-        </a>
-      </motion.div>
+          <ArrowDownIcon size="14px" />
+        </Link>
+      </MotionContainer>
     </section>
   );
 }

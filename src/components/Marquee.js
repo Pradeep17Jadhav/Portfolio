@@ -10,7 +10,7 @@ export default function Marquee({ items }) {
             {items.map((item, index) => (
               <span className="marquee__item" key={`${group}-${index}`}>
                 {item}
-                <SparkleIcon size={13} className="marquee__star" />
+                <SparkleIcon size="13px" className="marquee__star" />
               </span>
             ))}
           </div>

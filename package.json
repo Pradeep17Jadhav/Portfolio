@@ -14,6 +14,7 @@
     "react-router-dom": "^6.3.0",
     "react-scripts": "5.0.1",
     "save-dev": "0.0.1-security",
+    "uireload": "^0.8.2",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
@@ -30,11 +31,19 @@
       "react-app/jest"
     ]
   },
+  "jest": {
+    "moduleNameMapper": {
+      "^uireload/components/(.*)$": "uireload/dist/components/$1/index.cjs",
+      "^uireload/icons/(.*)$": "uireload/dist/icons/$1.cjs"
+    }
+  },
   "browserslist": {
     "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
+      "chrome >= 99",
+      "edge >= 99",
+      "firefox >= 97",
+      "safari >= 15.4",
+      "ios_saf >= 15.4"
     ],
     "development": [
       "last 1 chrome version",

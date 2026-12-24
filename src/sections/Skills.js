@@ -1,13 +1,20 @@
+import { Avatar } from 'uireload/components/avatar';
+import { Chip } from 'uireload/components/chip';
+import { Container } from 'uireload/components/container';
+import { Text } from 'uireload/components/text';
+import { Tile } from 'uireload/components/tile';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import { skillGroups } from '../data/skills';
 import { iconMap } from '../components/Icons';
 import './Skills.css';
 
+const skillParts = { icon: 'skill-item__logo' };
+
 export default function Skills() {
   return (
     <section id="skills" className="section skills" aria-label="Skills">
-      <div className="container">
+      <Container>
         <SectionHeading
           index="04"
           eyebrow="Skills"
@@ -26,44 +33,49 @@ export default function Skills() {
 
             return (
               <Reveal
+                as={Tile}
                 key={group.id}
                 className="skill-group card"
                 delay={groupIndex * 0.06}
                 y={28}
               >
                 <div className="skill-group__head">
-                  <span className="skill-group__icon">
-                    <Icon size={19} />
-                  </span>
+                  <Avatar className="skill-group__icon" variant="rounded">
+                    <Icon size="19px" />
+                  </Avatar>
                   <div className="skill-group__heading">
-                    <h3 className="skill-group__title">{group.title}</h3>
-                    <p className="skill-group__sub">{group.subtitle}</p>
+                    <Text variant="h3" className="skill-group__title">
+                      {group.title}
+                    </Text>
+                    <Text className="skill-group__sub">{group.subtitle}</Text>
                   </div>
-                  <span className="skill-group__count" aria-label={`${total} skills`}>
+                  <Chip className="skill-group__count" aria-label={`${total} skills`}>
                     {String(total).padStart(2, '0')}
-                  </span>
+                  </Chip>
                 </div>
 
                 <div className="skill-group__items">
                   {group.skills.map((skill) => (
-                    <span className="skill-item" key={skill.name}>
-                      <span className="skill-item__logo">
-                        <img src={skill.logo} alt="" width="26" height="26" loading="lazy" />
-                      </span>
+                    <Chip
+                      className="skill-item"
+                      classNames={skillParts}
+                      key={skill.name}
+                      icon={<img src={skill.logo} alt="" width="26" height="26" loading="lazy" />}
+                    >
                       {skill.name}
-                    </span>
+                    </Chip>
                   ))}
                   {group.extras.map((extra) => (
-                    <span className="skill-extra" key={extra}>
+                    <Chip className="skill-extra" key={extra}>
                       {extra}
-                    </span>
+                    </Chip>
                   ))}
                 </div>
               </Reveal>
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

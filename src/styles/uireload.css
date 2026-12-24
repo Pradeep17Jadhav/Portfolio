@@ -1,0 +1,100 @@
+/* ==========================================================================
+   uireload theme — the library's tokens, set from the site's own palette in
+   tokens.css. The values follow `data-theme`, so light and dark need one block.
+   ========================================================================== */
+
+:root {
+  /* Surfaces and text */
+  --uir-background: var(--bg);
+  --uir-surface: var(--bg-soft);
+  --uir-surface-raised: var(--bg-elevated);
+  --uir-surface-sunken: var(--surface-2);
+  --uir-border: var(--border);
+  --uir-border-strong: var(--border-strong);
+  --uir-text: var(--text);
+  --uir-text-muted: var(--text-muted);
+  --uir-text-disabled: var(--text-faint);
+
+  /* Primary — signal orange */
+  --uir-primary: var(--accent);
+  --uir-primary-hover: var(--accent);
+  --uir-primary-active: var(--accent);
+  --uir-primary-contrast: var(--on-accent);
+  --uir-primary-text: var(--accent-text);
+  --uir-primary-border: var(--accent-border);
+  --uir-primary-soft: var(--accent-soft);
+  --uir-primary-on-soft: var(--accent-text);
+  --uir-primary-wash: var(--accent-soft);
+  --uir-primary-wash-active: var(--accent-soft);
+  --uir-primary-on-wash: var(--accent-text);
+
+  /* Neutral — ink on paper */
+  --uir-neutral: var(--text);
+  --uir-neutral-hover: var(--text);
+  --uir-neutral-active: var(--text);
+  --uir-neutral-contrast: var(--bg);
+  --uir-neutral-text: var(--text);
+  --uir-neutral-border: var(--border-strong);
+  --uir-neutral-soft: var(--surface-2);
+  --uir-neutral-on-soft: var(--text);
+  --uir-neutral-wash: var(--surface-2);
+  --uir-neutral-wash-active: var(--surface-2);
+  --uir-neutral-on-wash: var(--text);
+
+  --uir-success: var(--success);
+
+  /* Type */
+  --uir-font-family: var(--font-sans);
+  --uir-font-family-heading: var(--font-sans);
+  --uir-font-family-mono: var(--font-mono);
+  --uir-line-height: 1.6;
+
+  /* Shape and elevation */
+  --uir-radius-sm: var(--radius-sm);
+  --uir-radius-md: var(--radius-md);
+  --uir-radius-lg: var(--radius-lg);
+  --uir-radius-xl: var(--radius-xl);
+  --uir-shadow-sm: var(--shadow-sm);
+  --uir-shadow-md: var(--shadow-md);
+
+  /* Controls: `md` is the 50px button, `sm` the 42px one */
+  --uir-control-height-sm: 42px;
+  --uir-control-height-md: 50px;
+  --uir-control-font-size-sm: 0.875rem;
+  --uir-control-font-size-md: 0.9375rem;
+  --uir-control-gap: 10px;
+  --uir-control-min-width: 0;
+  --uir-control-letter-spacing: -0.005em;
+  --uir-icon-size-sm: 16px;
+  --uir-icon-size-md: 17px;
+  --uir-button-shadow: none;
+
+  /* Focus and motion */
+  --uir-focus-ring-color: var(--accent);
+  --uir-focus-ring-offset: 3px;
+  --uir-focus-ring-offset-tight: 3px;
+  --uir-easing: var(--ease-out);
+
+  /* Layout */
+  --uir-container-lg: calc(var(--container) + var(--gutter) * 2);
+  --uir-container-gutter: var(--gutter);
+}
+
+/* --------------------------------------------------------------------------
+   Parts that take their look from the class of the component they are in
+   -------------------------------------------------------------------------- */
+
+/* The body of a card: its children are laid out by the card itself. */
+.tile-contents {
+  display: contents;
+}
+
+.avatar-initials {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* Icons are blocks on this site, as every other image is. */
+.uir-icon {
+  display: block;
+}

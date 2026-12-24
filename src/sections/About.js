@@ -1,3 +1,9 @@
+import { Avatar } from 'uireload/components/avatar';
+import { Button } from 'uireload/components/button';
+import { Container } from 'uireload/components/container';
+import { KeyValueList } from 'uireload/components/key-value-list';
+import { Text } from 'uireload/components/text';
+import { Tile } from 'uireload/components/tile';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import { profile } from '../data/profile';
@@ -5,10 +11,16 @@ import { capabilities, quickFacts } from '../data/about';
 import { DownloadIcon, ExternalLinkIcon, iconMap } from '../components/Icons';
 import './About.css';
 
+const factParts = {
+  item: 'about__fact',
+  label: 'about__fact-label',
+  value: 'about__fact-value',
+};
+
 export default function About() {
   return (
     <section id="about" className="section about" aria-label="About me">
-      <div className="container">
+      <Container>
         <div className="about__grid">
           <div className="about__intro">
             <SectionHeading
@@ -21,30 +33,31 @@ export default function About() {
               }
             />
             <Reveal className="about__resume" delay={0.1}>
-              <a
-                className="btn btn--primary"
+              <Button
+                className="btn"
+                variant="solid"
                 href={profile.resumeViewUrl}
                 target="_blank"
                 rel="noreferrer"
+                endIcon={<ExternalLinkIcon size="16px" />}
               >
                 View résumé
-                <ExternalLinkIcon size={16} />
-              </a>
-              <a
-                className="btn btn--ghost"
+              </Button>
+              <Button
+                className="btn"
                 href={profile.resumeDownloadUrl}
                 download={profile.resumeDownloadName}
+                endIcon={<DownloadIcon size="16px" />}
               >
                 Download PDF
-                <DownloadIcon size={16} />
-              </a>
+              </Button>
             </Reveal>
           </div>
 
           <div className="about__body">
             {profile.summary.map((paragraph, index) => (
               <Reveal
-                as="p"
+                as={Text}
                 key={index}
                 className="about__para"
                 delay={0.06 + index * 0.08}
@@ -53,13 +66,14 @@ export default function About() {
               </Reveal>
             ))}
 
-            <Reveal className="about__facts" delay={0.2}>
-              {quickFacts.map((fact) => (
-                <div className="about__fact" key={fact.label}>
-                  <span className="about__fact-label">{fact.label}</span>
-                  <span className="about__fact-value">{fact.value}</span>
-                </div>
-              ))}
+            <Reveal delay={0.2}>
+              <KeyValueList
+                className="about__facts"
+                classNames={factParts}
+                layout="stacked"
+                columns={2}
+                items={quickFacts}
+              />
             </Reveal>
           </div>
         </div>
@@ -69,24 +83,27 @@ export default function About() {
             const Icon = iconMap[capability.icon];
             return (
               <Reveal
+                as={Tile}
                 key={capability.id}
                 className="cap-card card"
                 delay={index * 0.07}
                 y={30}
               >
                 <div className="cap-card__top">
-                  <span className="cap-card__icon">
-                    <Icon size={20} />
-                  </span>
+                  <Avatar className="cap-card__icon" variant="rounded">
+                    <Icon size="20px" />
+                  </Avatar>
                   <span className="cap-card__num">0{index + 1}</span>
                 </div>
-                <h3 className="cap-card__title">{capability.title}</h3>
-                <p className="cap-card__text">{capability.text}</p>
+                <Text variant="h3" className="cap-card__title">
+                  {capability.title}
+                </Text>
+                <Text className="cap-card__text">{capability.text}</Text>
               </Reveal>
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

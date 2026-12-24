@@ -7,9 +7,6 @@
 /* ------------------------------- "Now" card ------------------------------- */
 
 .now-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
   padding: clamp(24px, 3vw, 34px);
   border: 1px solid var(--inverse-border);
@@ -32,9 +29,11 @@
 }
 
 .now-card__label {
-  display: inline-flex;
-  align-items: center;
   gap: 10px;
+  min-height: 0;
+  border: 0;
+  line-height: 1.6;
+  user-select: auto;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 500;
@@ -51,9 +50,7 @@
   margin-top: 26px;
 }
 
-.now-card__list li {
-  display: flex;
-  flex-direction: column;
+.now-card__item {
   gap: 5px;
   padding: 15px 0;
   border-top: 1px solid var(--inverse-border);
@@ -72,6 +69,7 @@
   font-size: clamp(1rem, 1.4vw, 1.14rem);
   font-weight: 500;
   line-height: 1.35;
+  font-variant-numeric: normal;
   letter-spacing: -0.02em;
   color: var(--inverse-text);
 }
@@ -93,7 +91,6 @@
 }
 
 .life-photo {
-  position: relative;
   min-height: 290px;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -129,6 +126,9 @@
   top: 14px;
   left: 14px;
   z-index: 1;
+  min-height: 0;
+  line-height: 1.6;
+  user-select: auto;
   padding: 5px 10px;
   border: 1px solid rgba(244, 241, 233, 0.22);
   border-radius: 999px;
@@ -166,6 +166,7 @@
 
 .life-link {
   display: flex;
+  flex-direction: row;
   align-items: flex-start;
   gap: 15px;
   height: 100%;
@@ -181,11 +182,9 @@
 }
 
 .life-link__icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
   width: 44px;
   height: 44px;
+  border: 0;
   border-radius: 14px;
   background: var(--accent-soft);
   color: var(--accent-text);
@@ -267,7 +266,7 @@
     left: 10px;
   }
 
-  .now-card__list li {
+  .now-card__item {
     padding: 12px 0;
   }
 }

@@ -1,15 +1,19 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { Avatar } from 'uireload/components/avatar';
+import { Chip } from 'uireload/components/chip';
+import { Collapse } from 'uireload/components/collapse';
+import { Container } from 'uireload/components/container';
+import { Text } from 'uireload/components/text';
+import { Tile } from 'uireload/components/tile';
 import SectionHeading from '../components/SectionHeading';
 import { experience } from '../data/experience';
 import { ChevronDownIcon } from '../components/Icons';
 import './Experience.css';
 
-const EASE = [0.22, 1, 0.36, 1];
+const logoProps = { img: { width: 38, height: 38, loading: 'lazy' } };
 
 export default function Experience() {
   const [openId, setOpenId] = useState(experience[0]?.id ?? null);
-  const reduceMotion = useReducedMotion();
 
   const toggle = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -17,7 +21,7 @@ export default function Experience() {
 
   return (
     <section id="experience" className="section section--tint experience" aria-label="Experience">
-      <div className="container">
+      <Container>
         <SectionHeading
           index="02"
           eyebrow="Experience"
@@ -43,7 +47,8 @@ export default function Experience() {
             const panelId = `exp-panel-${job.id}`;
 
             return (
-              <article
+              <Tile
+                as="article"
                 key={job.id}
                 className={`exp-item card${isOpen ? ' is-open' : ''}`}
               >
@@ -54,21 +59,22 @@ export default function Experience() {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                 >
-                  <span className="exp-item__logo">
-                    <img
-                      src={job.logo}
-                      alt={`${job.company} logo`}
-                      width="38"
-                      height="38"
-                      loading="lazy"
-                    />
-                  </span>
+                  <Avatar
+                    className="exp-item__logo"
+                    variant="rounded"
+                    fit="contain"
+                    src={job.logo}
+                    alt={`${job.company} logo`}
+                    slotProps={logoProps}
+                  />
 
                   <span className="exp-item__meta">
                     <span className="exp-item__company-row">
                       <span className="exp-item__company">{job.company}</span>
                       {job.current ? (
-                        <span className="chip chip--accent exp-item__current">Current</span>
+                        <Chip tone="primary" className="chip exp-item__current">
+                          Current
+                        </Chip>
                       ) : null}
                     </span>
                     <span className="exp-item__role">{job.designation}</span>
@@ -82,23 +88,11 @@ export default function Experience() {
                     className={`exp-item__toggle${isOpen ? ' is-open' : ''}`}
                     aria-hidden="true"
                   >
-                    <ChevronDownIcon size={18} />
+                    <ChevronDownIcon size="18px" />
                   </span>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen ? (
-                    <motion.div
-                      id={panelId}
-                      className="exp-item__panel"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{
-                        duration: reduceMotion ? 0.01 : 0.42,
-                        ease: EASE,
-                      }}
-                    >
+                <Collapse id={panelId} className="exp-item__panel" in={isOpen} unmountOnExit>
                       <div className="exp-item__panel-inner">
                         {job.roles ? (
                           <div className="exp-roles">
@@ -110,25 +104,26 @@ export default function Experience() {
                               >
                                 <div className="exp-role__head">
                                   <div className="exp-role__heading">
-                                    <h3 className="exp-role__title">{role.designation}</h3>
+                                    <Text variant="h3" className="exp-role__title">
+                                      {role.designation}
+                                    </Text>
                                     <span className="exp-role__duration">{role.duration}</span>
                                   </div>
                                   {role.badge ? (
-                                    <span
-                                      className={`chip exp-role__badge${
-                                        role.badgeStyle === 'accent' ? ' chip--accent' : ''
-                                      }`}
+                                    <Chip
+                                      tone={role.badgeStyle === 'accent' ? 'primary' : 'neutral'}
+                                      className="chip exp-role__badge"
                                     >
                                       {role.badge}
-                                    </span>
+                                    </Chip>
                                   ) : null}
                                 </div>
 
                                 <div className="exp-item__tags">
                                   {role.tech.map((tech) => (
-                                    <span className="chip" key={tech}>
+                                    <Chip className="chip" key={tech}>
                                       {tech}
-                                    </span>
+                                    </Chip>
                                   ))}
                                 </div>
 
@@ -147,9 +142,9 @@ export default function Experience() {
                           <>
                             <div className="exp-item__tags">
                               {job.tech.map((tech) => (
-                                <span className="chip" key={tech}>
+                                <Chip className="chip" key={tech}>
                                   {tech}
-                                </span>
+                                </Chip>
                               ))}
                             </div>
 
@@ -164,14 +159,12 @@ export default function Experience() {
                           </>
                         )}
                       </div>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
-              </article>
+                </Collapse>
+              </Tile>
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
