@@ -16,7 +16,7 @@ the tokens and class names of this project decide how they look.
 | uireload tokens (`--uir-*`), set from that palette | `src/styles/uireload.css` |
 | Order of the cascade layers | `src/styles/layers.css` |
 | Default props for uireload components | `src/config/uireload.js` |
-| Icons, and the few drawn here with `createIcon` | `src/components/Icons.js` |
+| Icons, all from `uireload/icons` | `src/components/Icons.js` |
 | Light and dark, over uireload's `useColorScheme` | `src/hooks/useTheme.js` |
 
 ## Rules
@@ -52,6 +52,8 @@ project artwork, the orbit badge, and the head of an experience entry.
   list, Create React App rewrites `@layer` in the production build, and uireload's styles start to
   win over the site's.
 - `jest.moduleNameMapper` is there because Jest 27 does not read the `exports` of a package.
+- `vercel.json` builds with `CI=false`: the CSS minifier warns about a nested `calc()` in uireload's sparkline,
+  and with `CI` on, Create React App stops at any warning. The CSS itself is fine.
 
 ## Before you finish
 
