@@ -20,7 +20,7 @@ src/
   sections/           About, Experience, Recommendations, Skills, Projects, Certificates, Life, Contact
   data/               profile, about, experience, recommendations, skills, projects, certificates, personal
   hooks/              useTheme, useScrollSpy
-  styles/             tokens.css, base.css (palette, type, spacing, utilities), uireload.css (library theme), layers.css
+  styles/             tokens.css (palette, type, radii), base.css (resets, utilities), uireload.css (library theme), layers.css
   pages/Homepage.js   composition order
 ```
 
@@ -46,6 +46,12 @@ npm start                 # dev server at http://localhost:3000
 npm test                  # run tests (CI=true for single pass)
 npm run build             # production build into build/
 ```
+
+## Deployment
+
+Vercel builds and publishes every push to `master`. `vercel.json` sets the build command to `CI=false npm run build`:
+Create React App turns warnings into errors on a build server, and uireload 0.9.0's CSS gives one harmless warning.
+The `deploy` script (`gh-pages`) is from the time the site was on GitHub Pages and is no longer used.
 
 ## Notes
 

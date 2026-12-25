@@ -1,4 +1,4 @@
-This project uses the `uireload` component library.
+This project uses the `uireload` component library (0.9.0).
 Before writing UI, read
 `node_modules/uireload/dist/docs/llms.txt`.
 It lists every component and when to use it, and links
@@ -22,6 +22,10 @@ the tokens and class names of this project decide how they look.
 ## Rules
 
 - Use a uireload component, hook or icon before writing your own.
+- **Never use or add MUI**: no `@mui/*` package (icons and MUI X included), no `@emotion/*`. `uireload` is the
+  only component and icon library. When it lacks something: check `node_modules/uireload/dist/docs/llms.txt`
+  first, then build it in `src/components` with uireload's tokens (`--uir-*`), and report the gap so that it can be
+  added to uireload.
 - Import from the component's own entry: `uireload/components/button`, `uireload/icons/Check`.
   Hooks and the config provider come from `uireload`.
 - Change a colour in `tokens.css`. Change what a uireload token points to in `uireload.css`.
@@ -53,7 +57,13 @@ project artwork, the orbit badge, and the head of an experience entry.
   win over the site's.
 - `jest.moduleNameMapper` is there because Jest 27 does not read the `exports` of a package.
 - `vercel.json` builds with `CI=false`: the CSS minifier warns about a nested `calc()` in uireload's sparkline,
-  and with `CI` on, Create React App stops at any warning. The CSS itself is fine.
+  and with `CI` on, Create React App stops at any warning. The CSS itself is fine. Remove the file once a newer uireload release builds
+  without the warning: check with `CI=true npm run build`.
+
+## Deployment
+
+Vercel builds and publishes every push to `master`. The `deploy` script (`gh-pages`) and `public/CNAME` are left
+from GitHub Pages: do not use them.
 
 ## Before you finish
 
