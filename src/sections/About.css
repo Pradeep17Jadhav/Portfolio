@@ -19,6 +19,71 @@
   font-size: clamp(2.15rem, 3.9vw, 3.5rem);
 }
 
+.about__portrait {
+  position: relative;
+  display: block;
+  max-width: 320px;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--bg-soft);
+}
+
+.about__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.about__portrait:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.about__portrait:hover img {
+  transform: scale(1.04);
+}
+
+.about__portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(10, 10, 10, 0.78) 100%);
+  pointer-events: none;
+}
+
+.about__portrait-meta {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 15px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.about__portrait-tag {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffb38f;
+}
+
+.about__portrait-caption {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  color: var(--inverse-text);
+}
+
 .about__resume {
   display: flex;
   flex-wrap: wrap;

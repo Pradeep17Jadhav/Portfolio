@@ -424,6 +424,384 @@ function ProjectArt({ variant }) {
     );
   }
 
+  if (variant === 'uireload') {
+    return (
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="uireload-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#1b1436" />
+            <stop offset="1" stopColor="#3f2fa8" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="250" fill="url(#uireload-bg)" />
+        <circle cx="346" cy="28" r="88" fill="rgba(255,255,255,0.07)" />
+        <circle cx="24" cy="238" r="80" fill="rgba(255,255,255,0.06)" />
+
+        <rect
+          x="32"
+          y="26"
+          width="336"
+          height="198"
+          rx="16"
+          fill="#f7f5ff"
+          stroke="rgba(255,255,255,0.25)"
+        />
+        <circle cx="50" cy="44" r="3.4" fill="#ff5f57" />
+        <circle cx="62" cy="44" r="3.4" fill="#febc2e" />
+        <circle cx="74" cy="44" r="3.4" fill="#28c840" />
+        <line x1="32" y1="58" x2="368" y2="58" stroke="rgba(19,18,16,0.08)" />
+
+        <text
+          x="50"
+          y="82"
+          fill="#17143a"
+          fontSize="11"
+          fontWeight="700"
+          fontFamily="'JetBrains Mono', monospace"
+          letterSpacing="1.8"
+        >
+          UIRELOAD
+        </text>
+        <rect x="286" y="70" width="60" height="18" rx="9" fill="#7959f7" />
+        <text
+          x="316"
+          y="82.5"
+          textAnchor="middle"
+          fill="#ffffff"
+          fontSize="7.5"
+          fontWeight="700"
+          fontFamily="'JetBrains Mono', monospace"
+        >
+          v1.1.1
+        </text>
+
+        <rect x="50" y="100" width="82" height="26" rx="8" fill="#7959f7" />
+        <text
+          x="91"
+          y="116.5"
+          textAnchor="middle"
+          fill="#ffffff"
+          fontSize="8.5"
+          fontWeight="600"
+          fontFamily="'Geist', sans-serif"
+        >
+          Save changes
+        </text>
+        <rect
+          x="140"
+          y="100"
+          width="70"
+          height="26"
+          rx="8"
+          fill="none"
+          stroke="#7959f7"
+          strokeWidth="1.4"
+        />
+        <text
+          x="175"
+          y="116.5"
+          textAnchor="middle"
+          fill="#5b45c4"
+          fontSize="8.5"
+          fontWeight="600"
+          fontFamily="'Geist', sans-serif"
+        >
+          Cancel
+        </text>
+
+        <rect x="240" y="104" width="34" height="18" rx="9" fill="#7959f7" />
+        <circle cx="265" cy="113" r="6" fill="#ffffff" />
+        <text x="282" y="116.5" fill="#4a4560" fontSize="8" fontFamily="'Geist', sans-serif">
+          Dark
+        </text>
+
+        <rect
+          x="50"
+          y="138"
+          width="160"
+          height="24"
+          rx="7"
+          fill="#ffffff"
+          stroke="rgba(23,20,58,0.18)"
+        />
+        <rect x="60" y="147" width="92" height="6" rx="3" fill="rgba(23,20,58,0.2)" />
+        <rect x="223" y="140" width="14" height="14" rx="4" fill="#7959f7" />
+        <path
+          d="M226.5 147 L229 149.5 L234 144"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        <rect x="50" y="172" width="44" height="16" rx="8" fill="rgba(121,89,247,0.14)" />
+        <rect x="99" y="172" width="52" height="16" rx="8" fill="rgba(121,89,247,0.14)" />
+        <rect x="156" y="172" width="40" height="16" rx="8" fill="rgba(121,89,247,0.14)" />
+
+        {[12, 22, 16, 30, 24, 38].map((h, i) => (
+          <rect
+            key={i}
+            x={252 + i * 14}
+            y={190 - h}
+            width="8"
+            height={h}
+            rx="3"
+            fill={i === 5 ? '#7959f7' : 'rgba(121,89,247,0.28)'}
+          />
+        ))}
+        <line x1="248" y1="191" x2="340" y2="191" stroke="rgba(23,20,58,0.14)" />
+
+        <line
+          x1="50"
+          y1="203"
+          x2="160"
+          y2="203"
+          stroke="rgba(23,20,58,0.16)"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
+        <line x1="50" y1="203" x2="104" y2="203" stroke="#7959f7" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="104" cy="203" r="6" fill="#ffffff" stroke="#7959f7" strokeWidth="2.2" />
+      </svg>
+    );
+  }
+
+  if (variant === 'filesreload') {
+    return (
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="files-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#fdf4f8" />
+            <stop offset="1" stopColor="#ffe6f0" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="250" fill="url(#files-bg)" />
+        <circle cx="352" cy="24" r="86" fill="rgba(244,63,127,0.12)" />
+        <circle cx="26" cy="238" r="78" fill="rgba(244,63,127,0.08)" />
+
+        <rect
+          x="38"
+          y="48"
+          width="104"
+          height="132"
+          rx="14"
+          fill="#ffffff"
+          stroke="rgba(22,12,19,0.1)"
+        />
+        <path d="M104 48 H128 a14 14 0 0 1 14 14 V56 Z" fill="#ffe0ec" />
+        <rect x="54" y="66" width="44" height="24" rx="6" fill="#f43f7f" />
+        <text
+          x="76"
+          y="82.5"
+          textAnchor="middle"
+          fill="#ffffff"
+          fontSize="10"
+          fontWeight="700"
+          fontFamily="'JetBrains Mono', monospace"
+        >
+          PDF
+        </text>
+        <rect x="54" y="104" width="68" height="7" rx="3.5" fill="rgba(22,12,19,0.18)" />
+        <rect x="54" y="120" width="52" height="7" rx="3.5" fill="rgba(22,12,19,0.12)" />
+        <rect x="54" y="136" width="60" height="7" rx="3.5" fill="rgba(22,12,19,0.12)" />
+        <rect x="54" y="156" width="44" height="14" rx="7" fill="rgba(244,63,127,0.12)" />
+
+        <rect
+          x="160"
+          y="76"
+          width="84"
+          height="84"
+          rx="12"
+          fill="#ffffff"
+          stroke="rgba(22,12,19,0.1)"
+        />
+        <rect x="171" y="87" width="62" height="42" rx="8" fill="#ffd3e3" />
+        <circle cx="190" cy="104" r="7" fill="#ff8ab0" />
+        <path d="M173 126 L190 111 L202 122 L211 114 L231 128 Z" fill="#f43f7f" opacity="0.8" />
+        <rect x="171" y="139" width="42" height="6" rx="3" fill="rgba(22,12,19,0.16)" />
+
+        <rect
+          x="160"
+          y="172"
+          width="112"
+          height="42"
+          rx="12"
+          fill="#ffffff"
+          stroke="rgba(22,12,19,0.1)"
+        />
+        {[8, 16, 11, 20, 13, 18, 9, 15].map((h, i) => (
+          <rect
+            key={i}
+            x={176 + i * 10}
+            y={193 - h / 2}
+            width="5"
+            height={h}
+            rx="2.5"
+            fill={i < 4 ? '#f43f7f' : 'rgba(244,63,127,0.35)'}
+          />
+        ))}
+
+        <rect
+          x="284"
+          y="58"
+          width="84"
+          height="150"
+          rx="14"
+          fill="#ffffff"
+          stroke="rgba(22,12,19,0.1)"
+        />
+        <circle cx="326" cy="96" r="20" fill="rgba(244,63,127,0.12)" />
+        <path
+          d="M318 96 H334 M328 90 L334 96 L328 102"
+          fill="none"
+          stroke="#f43f7f"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <rect x="298" y="132" width="56" height="7" rx="3.5" fill="rgba(22,12,19,0.16)" />
+        <rect x="298" y="148" width="40" height="7" rx="3.5" fill="rgba(22,12,19,0.1)" />
+        <rect x="298" y="170" width="56" height="20" rx="10" fill="#f43f7f" />
+        <text
+          x="326"
+          y="183.5"
+          textAnchor="middle"
+          fill="#ffffff"
+          fontSize="8"
+          fontWeight="700"
+          fontFamily="'JetBrains Mono', monospace"
+        >
+          CONVERT
+        </text>
+      </svg>
+    );
+  }
+
+  if (variant === 'authreload') {
+    const digits = ['4', '8', '2', '9', '1', '6'];
+    return (
+      <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="auth-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#08252b" />
+            <stop offset="1" stopColor="#0f5f66" />
+          </linearGradient>
+        </defs>
+        <rect width="400" height="250" fill="url(#auth-bg)" />
+        <circle cx="340" cy="34" r="82" fill="rgba(255,255,255,0.06)" />
+        <circle cx="30" cy="236" r="86" fill="rgba(255,255,255,0.05)" />
+
+        <path
+          d="M78 44 L124 60 V112 C124 144 104 164 78 176 C52 164 32 144 32 112 V60 Z"
+          fill="rgba(255,255,255,0.08)"
+          stroke="#5fe0c8"
+          strokeWidth="2.2"
+        />
+        <circle cx="78" cy="100" r="14" fill="none" stroke="#5fe0c8" strokeWidth="3" />
+        <circle cx="78" cy="100" r="4.5" fill="#5fe0c8" />
+        <rect x="74" y="104" width="8" height="22" rx="4" fill="#5fe0c8" />
+
+        <rect
+          x="160"
+          y="42"
+          width="208"
+          height="166"
+          rx="16"
+          fill="#f4fbfa"
+          stroke="rgba(255,255,255,0.2)"
+        />
+        <text
+          x="180"
+          y="72"
+          fill="#0b3b40"
+          fontSize="9"
+          fontWeight="700"
+          fontFamily="'JetBrains Mono', monospace"
+          letterSpacing="1.8"
+        >
+          TWO-FACTOR CODE
+        </text>
+
+        {digits.map((d, i) => (
+          <g key={i}>
+            <rect
+              x={180 + i * 29}
+              y="88"
+              width="22"
+              height="32"
+              rx="7"
+              fill="#ffffff"
+              stroke={i === 5 ? '#0f9b8e' : 'rgba(11,59,64,0.16)'}
+              strokeWidth={i === 5 ? '1.8' : '1'}
+            />
+            <text
+              x={191 + i * 29}
+              y="109"
+              textAnchor="middle"
+              fill="#0b3b40"
+              fontSize="14"
+              fontWeight="600"
+              fontFamily="'JetBrains Mono', monospace"
+            >
+              {d}
+            </text>
+          </g>
+        ))}
+
+        <rect x="180" y="140" width="82" height="22" rx="11" fill="rgba(15,155,142,0.14)" />
+        <text
+          x="221"
+          y="154.5"
+          textAnchor="middle"
+          fill="#0c7a71"
+          fontSize="8"
+          fontWeight="700"
+          fontFamily="'JetBrains Mono', monospace"
+        >
+          PASSKEY
+        </text>
+        <rect x="270" y="140" width="78" height="22" rx="11" fill="rgba(11,59,64,0.07)" />
+        <text
+          x="309"
+          y="154.5"
+          textAnchor="middle"
+          fill="#3d6669"
+          fontSize="8"
+          fontWeight="600"
+          fontFamily="'JetBrains Mono', monospace"
+        >
+          RECOVERY
+        </text>
+
+        <line x1="180" y1="176" x2="348" y2="176" stroke="rgba(11,59,64,0.1)" />
+        <rect x="180" y="186" width="96" height="7" rx="3.5" fill="rgba(11,59,64,0.14)" />
+        <rect x="284" y="186" width="30" height="7" rx="3.5" fill="#0f9b8e" />
+
+        <rect
+          x="40"
+          y="194"
+          width="92"
+          height="28"
+          rx="14"
+          fill="rgba(255,255,255,0.1)"
+          stroke="rgba(255,255,255,0.18)"
+        />
+        <text
+          x="86"
+          y="211.5"
+          textAnchor="middle"
+          fill="#e8fbf7"
+          fontSize="8"
+          fontWeight="600"
+          fontFamily="'JetBrains Mono', monospace"
+        >
+          9 RULES
+        </text>
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>

@@ -1,4 +1,6 @@
 import resumeFile from '../resources/resume/Resume_Pradeep.pdf';
+import profilePhoto from '../resources/images/profile.jpg';
+import profileAvatar from '../resources/images/profile-avatar.jpg';
 
 /**
  * Core profile content — edit here to update the hero, nav, contact and footer.
@@ -8,6 +10,8 @@ export const profile = {
   firstName: 'Pradeep',
   lastName: 'Jadhav',
   initials: 'PJ',
+  photo: profilePhoto,
+  avatar: profileAvatar,
   roles: ['Software Engineer', 'Full-Stack Developer', 'UI Engineer'],
   roleBadge: 'Senior UI Engineer (SDE 3) @ Reltio',
   heroLede:

@@ -14,6 +14,9 @@ test('renders the portfolio hero and primary navigation', () => {
     screen.getByRole('link', { name: /tradingreload — open live app/i })
   ).toHaveAttribute('href', 'https://tradingreload.pradeepjadhav.com/');
   expect(
+    screen.getByRole('link', { name: /tradingreload chart — open live chart/i })
+  ).toHaveAttribute('href', 'https://tradingreload.pradeepjadhav.com/chart');
+  expect(
     screen.getByRole('link', { name: /tradingreload chart — view on npm/i })
   ).toHaveAttribute(
     'href',
@@ -31,4 +34,11 @@ test('renders the portfolio hero and primary navigation', () => {
   expect(
     screen.getByRole('link', { name: /moneyreload — open live app/i })
   ).toHaveAttribute('href', 'https://moneyreload.pradeepjadhav.com/');
+  expect(
+    screen.getByAltText('Pradeep Jadhav at Key Monastery in Spiti Valley')
+  ).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /spiti valley/i })).toBeInTheDocument();
+  expect(
+    screen.getByAltText(/wife smiling together in front of Chicham Bridge/i)
+  ).toBeInTheDocument();
 });

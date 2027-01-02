@@ -155,6 +155,132 @@
   color: #f6f2ea;
 }
 
+/* ---------------------------------- Trip ---------------------------------- */
+
+.trip {
+  margin-top: clamp(40px, 5vw, 64px);
+  padding-top: clamp(28px, 3.5vw, 40px);
+  border-top: 1px solid var(--border);
+}
+
+.trip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 28px;
+  margin-bottom: 16px;
+}
+
+.trip__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.trip__title {
+  margin-top: 6px;
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.trip__note {
+  max-width: 46ch;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.trip__gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.trip-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg-soft);
+  transition: transform 0.4s var(--ease-out), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.trip-photo:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.trip-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-out);
+}
+
+.trip-photo:hover img {
+  transform: scale(1.06);
+}
+
+.trip-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 10, 10, 0.02) 0%,
+    transparent 42%,
+    rgba(10, 10, 10, 0.82) 100%
+  );
+  pointer-events: none;
+}
+
+.trip-photo__tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  min-height: 0;
+  line-height: 1.6;
+  user-select: auto;
+  padding: 4px 9px;
+  border: 1px solid rgba(244, 241, 233, 0.22);
+  border-radius: 999px;
+  background: rgba(15, 14, 13, 0.5);
+  color: var(--inverse-text);
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.trip-photo__caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 11px;
+  z-index: 1;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.02rem, 1.35vw, 1.28rem);
+  line-height: 1.15;
+  color: var(--inverse-text);
+  text-wrap: balance;
+}
+
 /* ------------------------------ Social links ------------------------------ */
 
 .life__links {
@@ -232,6 +358,12 @@
 
 /* -------------------------------- Responsive ------------------------------ */
 
+@media (max-width: 1080px) {
+  .trip__gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 960px) {
   .life__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -254,6 +386,23 @@
 @media (max-width: 520px) {
   .life-photo {
     aspect-ratio: 3 / 4.1;
+  }
+
+  .trip__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .trip-photo__tag {
+    top: 8px;
+    left: 8px;
+  }
+
+  .trip-photo__caption {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    font-size: 1.1rem;
   }
 
   .life-photo__caption {

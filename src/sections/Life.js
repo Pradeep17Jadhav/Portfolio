@@ -67,6 +67,40 @@ export default function Life() {
           </div>
         </div>
 
+        <div className="trip">
+          <Reveal className="trip__head" y={24}>
+            <div>
+              <span className="trip__eyebrow">{personal.trip.eyebrow}</span>
+              <Text variant="h3" className="trip__title">
+                {personal.trip.title}
+              </Text>
+            </div>
+            <Text className="trip__note">{personal.trip.note}</Text>
+          </Reveal>
+
+          <div className="trip__gallery">
+            {personal.trip.photos.map((photo, index) => (
+              <Reveal
+                as={Tile}
+                key={photo.caption}
+                className="trip-photo card"
+                delay={index * 0.05}
+                y={26}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width="600"
+                  height="800"
+                  loading="lazy"
+                />
+                <Chip className="trip-photo__tag">{photo.tag}</Chip>
+                <span className="trip-photo__caption">{photo.caption}</span>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
         <div className="life__links">
           {personal.links.map((link, index) => {
             const Icon = iconMap[link.icon];

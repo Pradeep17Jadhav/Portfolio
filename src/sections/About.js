@@ -32,6 +32,19 @@ export default function About() {
                 </>
               }
             />
+            <Reveal as={Tile} className="about__portrait card" delay={0.06} y={24}>
+              <img
+                src={profile.photo}
+                alt={`${profile.name} at Key Monastery in Spiti Valley`}
+                width="720"
+                height="960"
+                loading="lazy"
+              />
+              <div className="about__portrait-meta">
+                <span className="about__portrait-tag">Spiti Valley</span>
+                <span className="about__portrait-caption">At Key Monastery</span>
+              </div>
+            </Reveal>
             <Reveal className="about__resume" delay={0.1}>
               <Button
                 className="btn"

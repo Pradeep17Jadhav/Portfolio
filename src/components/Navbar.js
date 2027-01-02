@@ -75,7 +75,13 @@ export default function Navbar() {
           current={activeId}
           brand={
             <Link href="#top" className="nav-brand" aria-label={`${profile.name} — back to top`}>
-              <Avatar className="nav-brand__mark" variant="rounded" initials={profile.initials} />
+              <Avatar
+                className="nav-brand__mark"
+                variant="rounded"
+                src={profile.avatar}
+                alt=""
+                initials={profile.initials}
+              />
               <span className="nav-brand__name">{profile.name}</span>
             </Link>
           }
@@ -125,7 +131,13 @@ export default function Navbar() {
       >
         <Container className="mobile-menu__bar">
           <Link href="#top" className="nav-brand" onClick={closeMenu}>
-            <Avatar className="nav-brand__mark" variant="rounded" initials={profile.initials} />
+            <Avatar
+              className="nav-brand__mark"
+              variant="rounded"
+              src={profile.avatar}
+              alt=""
+              initials={profile.initials}
+            />
             <span className="nav-brand__name">{profile.name}</span>
           </Link>
           <div className="nav-actions">
