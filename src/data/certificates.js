@@ -1,16 +1,29 @@
+import cert1 from '../resources/images/certificates/thumbnail_1.jpg';
+import cert2 from '../resources/images/certificates/thumbnail_2.jpg';
+import cert3 from '../resources/images/certificates/thumbnail_3.jpg';
+import cert4 from '../resources/images/certificates/thumbnail_4.jpg';
+import cert5 from '../resources/images/certificates/thumbnail_5.jpg';
+import cert6 from '../resources/images/certificates/thumbnail_6.jpg';
+import cert7 from '../resources/images/certificates/thumbnail_7.jpg';
+import cert8 from '../resources/images/certificates/thumbnail_8.jpg';
+import cert9 from '../resources/images/certificates/thumbnail_9.jpg';
+import cert10 from '../resources/images/certificates/thumbnail_10.jpg';
+import cert11 from '../resources/images/certificates/thumbnail_11.jpg';
+import cert12 from '../resources/images/certificates/thumbnail_12.jpg';
+
 const certImages = [
-  require('../resources/images/certificates/thumbnail_1.jpg'),
-  require('../resources/images/certificates/thumbnail_2.jpg'),
-  require('../resources/images/certificates/thumbnail_3.jpg'),
-  require('../resources/images/certificates/thumbnail_4.jpg'),
-  require('../resources/images/certificates/thumbnail_5.jpg'),
-  require('../resources/images/certificates/thumbnail_6.jpg'),
-  require('../resources/images/certificates/thumbnail_7.jpg'),
-  require('../resources/images/certificates/thumbnail_8.jpg'),
-  require('../resources/images/certificates/thumbnail_9.jpg'),
-  require('../resources/images/certificates/thumbnail_10.jpg'),
-  require('../resources/images/certificates/thumbnail_11.jpg'),
-  require('../resources/images/certificates/thumbnail_12.jpg'),
+  cert1,
+  cert2,
+  cert3,
+  cert4,
+  cert5,
+  cert6,
+  cert7,
+  cert8,
+  cert9,
+  cert10,
+  cert11,
+  cert12,
 ];
 
 const rawCertificates = [

@@ -1,21 +1,19 @@
-const skillLogos = {
-  c: require('../resources/images/skills/C.webp'),
-  cpp: require('../resources/images/skills/CPP.webp'),
-  csharp: require('../resources/images/skills/CS.webp'),
-  python: require('../resources/images/skills/Python.webp'),
-  java: require('../resources/images/skills/Java.webp'),
-  javascript: require('../resources/images/skills/Javascript.webp'),
-  html: require('../resources/images/skills/HTML.webp'),
-  css: require('../resources/images/skills/CSS.webp'),
-  react: require('../resources/images/skills/ReactJs.webp'),
-  node: require('../resources/images/skills/NodeJs.webp'),
-  php: require('../resources/images/skills/PHP.webp'),
-  sql: require('../resources/images/skills/SQL.webp'),
-  mongodb: require('../resources/images/skills/MongoDB.webp'),
-  git: require('../resources/images/skills/Git.webp'),
-  bootstrap: require('../resources/images/skills/Bootstrap.webp'),
-  jquery: require('../resources/images/skills/jQuery.webp'),
-};
+import c from '../resources/images/skills/C.webp';
+import cpp from '../resources/images/skills/CPP.webp';
+import csharp from '../resources/images/skills/CS.webp';
+import python from '../resources/images/skills/Python.webp';
+import java from '../resources/images/skills/Java.webp';
+import javascript from '../resources/images/skills/Javascript.webp';
+import html from '../resources/images/skills/HTML.webp';
+import css from '../resources/images/skills/CSS.webp';
+import react from '../resources/images/skills/ReactJs.webp';
+import node from '../resources/images/skills/NodeJs.webp';
+import php from '../resources/images/skills/PHP.webp';
+import sql from '../resources/images/skills/SQL.webp';
+import mongodb from '../resources/images/skills/MongoDB.webp';
+import git from '../resources/images/skills/Git.webp';
+import bootstrap from '../resources/images/skills/Bootstrap.webp';
+import jquery from '../resources/images/skills/jQuery.webp';
 
 export const skillGroups = [
   {
@@ -24,13 +22,13 @@ export const skillGroups = [
     title: 'Languages',
     subtitle: 'The vocabulary',
     skills: [
-      { name: 'C', logo: skillLogos.c },
-      { name: 'C++', logo: skillLogos.cpp },
-      { name: 'C#', logo: skillLogos.csharp },
-      { name: 'Python', logo: skillLogos.python },
-      { name: 'Java', logo: skillLogos.java },
-      { name: 'JavaScript', logo: skillLogos.javascript },
-      { name: 'SQL', logo: skillLogos.sql },
+      { name: 'C', logo: c },
+      { name: 'C++', logo: cpp },
+      { name: 'C#', logo: csharp },
+      { name: 'Python', logo: python },
+      { name: 'Java', logo: java },
+      { name: 'JavaScript', logo: javascript },
+      { name: 'SQL', logo: sql },
     ],
     extras: ['TypeScript'],
   },
@@ -40,11 +38,11 @@ export const skillGroups = [
     title: 'Frontend',
     subtitle: 'Where I feel at home',
     skills: [
-      { name: 'React.js', logo: skillLogos.react },
-      { name: 'HTML', logo: skillLogos.html },
-      { name: 'CSS', logo: skillLogos.css },
-      { name: 'Bootstrap', logo: skillLogos.bootstrap },
-      { name: 'jQuery', logo: skillLogos.jquery },
+      { name: 'React.js', logo: react },
+      { name: 'HTML', logo: html },
+      { name: 'CSS', logo: css },
+      { name: 'Bootstrap', logo: bootstrap },
+      { name: 'jQuery', logo: jquery },
     ],
     extras: [
       'Next.js',
@@ -63,9 +61,9 @@ export const skillGroups = [
     title: 'Backend & Data',
     subtitle: 'Behind the interface',
     skills: [
-      { name: 'Node.js', logo: skillLogos.node },
-      { name: 'PHP', logo: skillLogos.php },
-      { name: 'MongoDB', logo: skillLogos.mongodb },
+      { name: 'Node.js', logo: node },
+      { name: 'PHP', logo: php },
+      { name: 'MongoDB', logo: mongodb },
     ],
     extras: ['Spring Boot', 'Express.js', 'MySQL', 'REST APIs'],
   },
@@ -74,7 +72,7 @@ export const skillGroups = [
     icon: 'wrench',
     title: 'Tools & Practices',
     subtitle: 'How the work gets shipped',
-    skills: [{ name: 'Git', logo: skillLogos.git }],
+    skills: [{ name: 'Git', logo: git }],
     extras: [
       'Jest',
       'React Testing Library',

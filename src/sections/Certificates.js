@@ -1,5 +1,9 @@
+'use client';
+
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import Image from 'next/image';
+import { AnimatePresence, motion } from 'framer-motion';
+import { usePrefersReducedMotion } from 'uireload';
 import { Chip } from 'uireload/components/chip';
 import { Container } from 'uireload/components/container';
 import { Tile } from 'uireload/components/tile';
@@ -15,7 +19,7 @@ const filterParts = { label: 'cert-filter__label' };
 
 export default function Certificates() {
   const [filter, setFilter] = useState('All');
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
 
   const filtered = useMemo(
     () =>
@@ -89,7 +93,11 @@ export default function Certificates() {
                 whileHover={reduceMotion ? undefined : { y: -4 }}
               >
                 <span className="cert-card__thumb">
-                  <img src={cert.image} alt={cert.imageAlt} loading="lazy" />
+                  <Image
+                    src={cert.image}
+                    alt={cert.imageAlt}
+                    sizes="(max-width: 680px) 90vw, 360px"
+                  />
                 </span>
                 <span className="cert-card__body">
                   <span className="cert-card__issuer">{cert.issuer}</span>

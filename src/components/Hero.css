@@ -53,6 +53,30 @@
   gap: clamp(36px, 5vw, 76px);
 }
 
+/* Entrance, in CSS so that it does not wait for JavaScript */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fade {
+    animation: hero-fade 0.7s var(--ease-out) var(--enter-delay, 0s) backwards;
+  }
+
+  .hero-rise {
+    animation: hero-rise 0.9s var(--ease-out) var(--enter-delay, 0s) backwards;
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(112%);
+  }
+}
+
 /* ------------------------------- Left copy ------------------------------- */
 
 .hero__copy {

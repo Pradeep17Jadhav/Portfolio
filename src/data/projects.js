@@ -1,4 +1,4 @@
-const publicUrl = process.env.PUBLIC_URL || '';
+import tradingReloadUi from '../resources/images/projects/trading-reload-ui.png';
 
 export const featuredProject = {
   id: 'tradingreload',
@@ -8,7 +8,7 @@ export const featuredProject = {
   type: 'Live product',
   desc: 'A focused trading terminal concept — candlestick charting, a watchlist and a streamlined risk/reward order ticket, designed to keep decisions fast and the noise out of the way. Live in production and powered by my own open-source chart library.',
   tags: ['React', 'TypeScript', 'Charting', 'Live App'],
-  image: `${publicUrl}/assets/trading-reload-ui.png`,
+  image: tradingReloadUi,
   imageAlt:
     'TradingReload interface showing a candlestick chart, watchlist and order ticket panel on a dark theme',
   links: [

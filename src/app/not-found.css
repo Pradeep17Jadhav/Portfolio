@@ -1,0 +1,9 @@
+.not-found {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+}
+
+.not-found__home {
+  margin-top: 32px;
+}

@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll } from 'framer-motion';
 import { useMediaQuery } from 'uireload';
@@ -52,6 +54,7 @@ export default function Navbar() {
 
   /* The menu button only exists on narrow screens, so the menu goes when the window grows. */
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- or it would open again when narrowed
     if (wide) setOpen(false);
   }, [wide]);
 
@@ -78,7 +81,7 @@ export default function Navbar() {
               <Avatar
                 className="nav-brand__mark"
                 variant="rounded"
-                src={profile.avatar}
+                src={profile.avatar.src}
                 alt=""
                 initials={profile.initials}
               />
@@ -134,7 +137,7 @@ export default function Navbar() {
             <Avatar
               className="nav-brand__mark"
               variant="rounded"
-              src={profile.avatar}
+              src={profile.avatar.src}
               alt=""
               initials={profile.initials}
             />

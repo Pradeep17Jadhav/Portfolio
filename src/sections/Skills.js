@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Avatar } from 'uireload/components/avatar';
 import { Chip } from 'uireload/components/chip';
 import { Container } from 'uireload/components/container';
@@ -60,7 +61,7 @@ export default function Skills() {
                       className="skill-item"
                       classNames={skillParts}
                       key={skill.name}
-                      icon={<img src={skill.logo} alt="" width="26" height="26" loading="lazy" />}
+                      icon={<Image src={skill.logo} alt="" width={26} height={26} />}
                     >
                       {skill.name}
                     </Chip>

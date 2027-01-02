@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Avatar } from 'uireload/components/avatar';
 import { Button } from 'uireload/components/button';
 import { Container } from 'uireload/components/container';
@@ -33,12 +34,10 @@ export default function About() {
               }
             />
             <Reveal as={Tile} className="about__portrait card" delay={0.06} y={24}>
-              <img
+              <Image
                 src={profile.photo}
                 alt={`${profile.name} at Key Monastery in Spiti Valley`}
-                width="720"
-                height="960"
-                loading="lazy"
+                sizes="(max-width: 1020px) 90vw, 480px"
               />
               <div className="about__portrait-meta">
                 <span className="about__portrait-tag">Spiti Valley</span>

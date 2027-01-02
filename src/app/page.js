@@ -11,10 +11,19 @@ import Certificates from '../sections/Certificates';
 import Life from '../sections/Life';
 import Contact from '../sections/Contact';
 import { marqueeItems } from '../data/profile';
+import { structuredData, toJsonLd } from '../lib/structuredData';
 
-export default function Homepage() {
+export const metadata = {
+  alternates: { canonical: '/', types: { 'text/plain': '/llms.txt' } },
+};
+
+export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData()) }}
+      />
       <a className="skip-link" href="#main">
         Skip to content
       </a>

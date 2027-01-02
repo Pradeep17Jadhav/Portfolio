@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Avatar } from 'uireload/components/avatar';
 import { Chip } from 'uireload/components/chip';
 import { Container } from 'uireload/components/container';
@@ -59,7 +60,11 @@ export default function Life() {
                 delay={0.08 + index * 0.08}
                 y={30}
               >
-                <img src={photo.src} alt={photo.alt} loading="lazy" />
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  sizes="(max-width: 680px) 50vw, 400px"
+                />
                 <Chip className="life-photo__tag">{photo.tag}</Chip>
                 <span className="life-photo__caption">{photo.caption}</span>
               </Reveal>
@@ -87,12 +92,10 @@ export default function Life() {
                 delay={index * 0.05}
                 y={26}
               >
-                <img
+                <Image
                   src={photo.src}
                   alt={photo.alt}
-                  width="600"
-                  height="800"
-                  loading="lazy"
+                  sizes="(max-width: 680px) 50vw, 400px"
                 />
                 <Chip className="trip-photo__tag">{photo.tag}</Chip>
                 <span className="trip-photo__caption">{photo.caption}</span>

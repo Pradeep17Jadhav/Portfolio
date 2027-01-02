@@ -1,4 +1,5 @@
-import { forwardRef } from 'react';
+'use client';
+
 import { Avatar } from 'uireload/components/avatar';
 import { Container } from 'uireload/components/container';
 import { Text } from 'uireload/components/text';
@@ -9,7 +10,9 @@ import { recommendations } from '../data/recommendations';
 import { LinkedinIcon } from '../components/Icons';
 import './Recommendations.css';
 
-const FigureTile = forwardRef((props, ref) => <Tile as="figure" {...props} ref={ref} />);
+function FigureTile(props) {
+  return <Tile as="figure" {...props} />;
+}
 
 export default function Recommendations() {
   return (

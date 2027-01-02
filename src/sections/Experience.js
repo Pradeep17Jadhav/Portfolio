@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { Avatar } from 'uireload/components/avatar';
 import { Chip } from 'uireload/components/chip';
@@ -52,6 +54,7 @@ export default function Experience() {
                 key={job.id}
                 className={`exp-item card${isOpen ? ' is-open' : ''}`}
               >
+                <h3 className="exp-item__heading">
                 <button
                   type="button"
                   className="exp-item__head"
@@ -63,7 +66,7 @@ export default function Experience() {
                     className="exp-item__logo"
                     variant="rounded"
                     fit="contain"
-                    src={job.logo}
+                    src={job.logo.src}
                     alt={`${job.company} logo`}
                     slotProps={logoProps}
                   />
@@ -91,8 +94,9 @@ export default function Experience() {
                     <ChevronDownIcon size="18px" />
                   </span>
                 </button>
+                </h3>
 
-                <Collapse id={panelId} className="exp-item__panel" in={isOpen} unmountOnExit>
+                <Collapse id={panelId} className="exp-item__panel" in={isOpen}>
                       <div className="exp-item__panel-inner">
                         {job.roles ? (
                           <div className="exp-roles">
@@ -104,7 +108,7 @@ export default function Experience() {
                               >
                                 <div className="exp-role__head">
                                   <div className="exp-role__heading">
-                                    <Text variant="h3" className="exp-role__title">
+                                    <Text variant="h3" as="h4" className="exp-role__title">
                                       {role.designation}
                                     </Text>
                                     <span className="exp-role__duration">{role.duration}</span>

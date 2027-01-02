@@ -1,4 +1,7 @@
-import { motion, useReducedMotion } from 'framer-motion';
+'use client';
+
+import { motion } from 'framer-motion';
+import { usePrefersReducedMotion } from 'uireload';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -25,7 +28,9 @@ export default function Reveal({
   once = true,
   ...rest
 }) {
-  const reduceMotion = useReducedMotion();
+  /* Not Framer's hook: that one differs from the server's HTML on the first render, and the text
+     would stay hidden for people who prefer reduced motion. */
+  const reduceMotion = usePrefersReducedMotion();
   const MotionTag = toMotion(as);
 
   if (reduceMotion) {
@@ -38,6 +43,7 @@ export default function Reveal({
   }
 
   return (
+    /* eslint-disable-next-line react-hooks/static-components -- `toMotion` keeps one per component */
     <MotionTag
       className={className}
       initial={{ opacity: 0, y }}

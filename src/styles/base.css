@@ -48,7 +48,6 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 96px;
   background-color: var(--bg);
   color: var(--text);
   overflow-x: clip;
@@ -143,7 +142,6 @@ body::after {
 .section {
   position: relative;
   padding-block: var(--section-y);
-  scroll-margin-top: 72px;
 }
 
 .section--tint {

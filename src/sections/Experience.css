@@ -69,6 +69,13 @@
   transform: scaleY(1);
 }
 
+/* The company is a heading for search engines and screen readers; the button sets the look. */
+.exp-item__heading {
+  font: inherit;
+  letter-spacing: inherit;
+  text-wrap: inherit;
+}
+
 .exp-item__head {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;

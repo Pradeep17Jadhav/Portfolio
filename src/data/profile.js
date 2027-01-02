@@ -1,5 +1,4 @@
-import resumeFile from '../resources/resume/Resume_Pradeep.pdf';
-import profilePhoto from '../resources/images/profile.jpg';
+import profilePhoto from '../../public/images/pradeep-jadhav.jpg';
 import profileAvatar from '../resources/images/profile-avatar.jpg';
 
 /**
@@ -23,7 +22,7 @@ export const profile = {
   email: 'contact@pradeepjadhav.com',
   resumeViewUrl:
     'https://drive.google.com/file/d/1tvMtXHXbB6lxmnAvBdnkePjka7Bp5tzo/view?usp=sharing',
-  resumeDownloadUrl: resumeFile,
+  resumeDownloadUrl: '/resume/Pradeep_Jadhav_Resume.pdf',
   resumeDownloadName: 'Pradeep_Jadhav_Resume.pdf',
   portfolioRepo: 'https://github.com/Pradeep17Jadhav/Portfolio/',
   socials: [

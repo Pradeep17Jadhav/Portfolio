@@ -1,7 +1,7 @@
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useColorScheme } from 'uireload';
 
-/* The script in `public/index.html` reads the same key. */
+/* `themeScript` in `src/app/layout.js` reads the same key. */
 const STORAGE_KEY = 'pj-theme';
 
 /**
@@ -12,7 +12,15 @@ export default function useTheme() {
   const { scheme, setPreference } = useColorScheme({ storageKey: STORAGE_KEY });
   const theme = scheme === 'dark' ? 'dark' : 'light';
 
+  const hydrated = useRef(false);
+
   useEffect(() => {
+    /* The server cannot know the theme, so the first render is always light. `themeScript` has already
+       set the right one: leave it. */
+    if (!hydrated.current) {
+      hydrated.current = true;
+      if (document.documentElement.hasAttribute('data-theme')) return;
+    }
     document.documentElement.setAttribute('data-theme', theme);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#09090a' : '#f3f0e9');

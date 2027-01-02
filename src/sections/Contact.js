@@ -1,3 +1,5 @@
+'use client';
+
 import { useClipboard } from 'uireload';
 import { Button } from 'uireload/components/button';
 import { Container } from 'uireload/components/container';

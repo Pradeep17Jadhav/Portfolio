@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Button } from 'uireload/components/button';
 import { Chip } from 'uireload/components/chip';
 import { Container } from 'uireload/components/container';
@@ -879,10 +880,10 @@ export default function Projects() {
             rel="noreferrer"
             aria-label={`${featuredProject.title} — ${featuredProject.links[0].label}`}
           >
-            <img
+            <Image
               src={featuredProject.image}
               alt={featuredProject.imageAlt}
-              loading="lazy"
+              sizes="(max-width: 1020px) 95vw, 700px"
             />
             <Chip
               className="project-featured__badge"
